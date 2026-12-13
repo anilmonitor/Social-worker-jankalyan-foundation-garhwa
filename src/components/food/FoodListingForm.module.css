@@ -1,0 +1,196 @@
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border);
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.sectionHeader {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.icon {
+  color: var(--primary-hover);
+  flex-shrink: 0;
+}
+
+.sectionHeader h3 {
+  font-size: 1.08rem;
+  margin-bottom: 0.1rem;
+}
+
+.sectionHeader p {
+  font-size: 0.83rem;
+  color: var(--text-soft);
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.inputGroup label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.inputGroup input,
+.inputGroup select,
+.inputGroup textarea {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.96rem;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.inputGroup input:focus,
+.inputGroup textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+
+.typeToggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.typeOption {
+  padding: 0.75rem 0.6rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.vegSelected {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+}
+
+.nonVegSelected {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #b91c1c;
+}
+
+.gpsBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--primary);
+  background: var(--bg-soft);
+  color: var(--primary-deep);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.gpsNote {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: -0.6rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.infoBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.95rem 1rem;
+  background: #eff6ff;
+  border-radius: var(--radius-md);
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.infoBox svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.successCard {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.successIcon {
+  color: var(--accent);
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.successCard h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.successCard p {
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+  line-height: 1.6;
+}
+
+.successActions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 1.35rem;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,138 @@
+.header {
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #f59e0b 100%);
+  color: white;
+  padding: 7.5rem 0 4.5rem;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.header h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin-bottom: 0.75rem;
+}
+
+.header p {
+  font-size: 1.08rem;
+  opacity: 0.94;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.mainSection {
+  padding: 3.5rem 0 5rem;
+}
+
+.donateGrid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.trustSide {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.guideCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-md);
+}
+
+.guideCard h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1.15rem;
+}
+
+.tierList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.tier {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+}
+
+.tier strong {
+  min-width: 68px;
+  font-size: 1.05rem;
+  color: var(--primary-deep);
+}
+
+.tier span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.assuranceGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.assuranceItem {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.assuranceItem svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.assuranceItem h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+.assuranceItem p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .donateGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    padding: 6.25rem 0 3rem;
+  }
+  .mainSection {
+    padding: 2rem 0 3.5rem;
+  }
+  .assuranceGrid {
+    grid-template-columns: 1fr;
+  }
+}

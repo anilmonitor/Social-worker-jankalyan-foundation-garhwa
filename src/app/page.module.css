@@ -1,0 +1,82 @@
+.gridTwoCols {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary-hover);
+  background: var(--bg-soft);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 0.9rem;
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 3.5vw, 2.85rem);
+  margin-bottom: 1rem;
+  color: var(--text-main);
+}
+
+.sectionDesc {
+  font-size: 1.06rem;
+  color: var(--text-muted);
+  margin-bottom: 2.25rem;
+  line-height: 1.7;
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.feature {
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  background: white;
+  border: 1px solid var(--border);
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.featIcon {
+  width: 46px;
+  height: 46px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.feature h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+
+.feature p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.formContainer {
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .gridTwoCols {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}

@@ -1,0 +1,234 @@
+.hero {
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #f59e0b 100%);
+  color: white;
+  padding: 7.5rem 0 4.25rem;
+  text-align: center;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin-bottom: 0.85rem;
+  font-weight: 800;
+}
+
+.hero p {
+  font-size: 1.08rem;
+  opacity: 0.94;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.infoSide h2 {
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  margin-bottom: 1.75rem;
+}
+
+.perks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.perk {
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.perkIconWrap {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.perk h4 {
+  margin-bottom: 0.25rem;
+  font-size: 1.08rem;
+}
+
+.perk p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.formCard {
+  background: white;
+  padding: 2rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border);
+}
+
+.formCard h3 {
+  font-size: 1.55rem;
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.formSub {
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.86rem;
+  margin-bottom: 1.5rem;
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.inputGroup label {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.inputGroup input,
+.inputGroup select {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  font-size: 0.95rem;
+  background: white;
+}
+
+.cityChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.cityChip {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-full);
+}
+
+.cityChipActive {
+  background: var(--text-main);
+  color: white;
+  border-color: var(--text-main);
+}
+
+.successContainer {
+  min-height: 75vh;
+  padding: 7rem 1rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.successCard {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 2.75rem 2rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  text-align: center;
+  max-width: 520px;
+  width: 100%;
+}
+
+.successIconWrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.successCard h1 {
+  margin-bottom: 0.75rem;
+}
+
+.successCard p {
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+  line-height: 1.65;
+}
+
+.successActions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+@media (max-width: 968px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding: 6.25rem 0 3rem;
+  }
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+  .formCard {
+    padding: 1.35rem;
+  }
+}

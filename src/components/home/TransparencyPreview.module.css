@@ -1,0 +1,253 @@
+.section {
+  padding: 5.5rem 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.42rem 0.95rem;
+  background: #fff7ed;
+  color: var(--primary-deep);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-bottom: 1.15rem;
+}
+
+.textContent h2 {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  margin-bottom: 1rem;
+  color: var(--text-main);
+}
+
+.textContent p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.miniStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.miniStatItem {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  background: var(--background);
+  border: 1px solid var(--border);
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+}
+
+.miniIcon {
+  width: 38px;
+  height: 38px;
+  background: var(--bg-soft);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-hover);
+  flex-shrink: 0;
+}
+
+.miniStatItem strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--text-main);
+}
+
+.miniStatItem span {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+.progressWrap {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.75rem;
+}
+
+.progressLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+}
+
+.progressLabels strong {
+  color: var(--accent);
+}
+
+.progressTrack {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--grad-emerald);
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary-hover);
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.link:hover {
+  gap: 0.75rem;
+}
+
+.visualCard {
+  background: linear-gradient(155deg, #0f172a 0%, #1e293b 100%);
+  padding: 2.25rem;
+  border-radius: var(--radius-xl);
+  color: white;
+  box-shadow: var(--shadow-xl);
+}
+
+.visualTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.balanceLabel {
+  color: #94a3b8;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
+}
+
+.balanceAmount {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.verifiedTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.chartCaption {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-bottom: 0.9rem;
+}
+
+.chartSim {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+}
+
+.barCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.barValue {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.chartBarWrap {
+  width: 100%;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-end;
+  padding: 4px;
+}
+
+.chartBar {
+  width: 100%;
+  background: linear-gradient(to top, #f97316, #fbbf24);
+  border-radius: 7px;
+  transition: height 0.6s ease;
+}
+
+.barCity {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.cardFooter {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 3.5rem 0;
+  }
+  .miniStats {
+    grid-template-columns: 1fr;
+  }
+  .visualCard {
+    padding: 1.5rem;
+  }
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bgB" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEFCE8"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" rx="24" fill="url(#bgB)"/>
+  <circle cx="670" cy="110" r="130" fill="#FACC15" fill-opacity="0.25"/>
+  <rect x="48" y="44" width="225" height="36" rx="18" fill="#FFFFFF" stroke="#FDE047"/>
+  <circle cx="72" cy="62" r="6" fill="#CA8A04"/>
+  <text x="88" y="67" fill="#854D0E" font-family="system-ui, sans-serif" font-size="14" font-weight="700">DRY RATION KIT DRIVE</text>
+  <rect x="48" y="106" width="440" height="236" rx="22" fill="#FFFFFF" stroke="#FDE047" stroke-width="2"/>
+  <rect x="76" y="136" width="120" height="120" rx="18" fill="#D97706"/>
+  <rect x="104" y="168" width="64" height="56" rx="8" fill="#FFFFFF"/>
+  <path d="M120 168V158C120 154 152 154 152 158V168" stroke="#FEF08A" stroke-width="4"/>
+  <text x="220" y="164" fill="#111827" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Senior Citizen Ration</text>
+  <text x="220" y="194" fill="#4B5563" font-family="system-ui, sans-serif" font-size="16" font-weight="500">Bengaluru • Monthly Grain Kits</text>
+  <rect x="220" y="218" width="110" height="36" rx="10" fill="#FEF9C3"/>
+  <text x="234" y="241" fill="#854D0E" font-family="system-ui, sans-serif" font-size="15" font-weight="700">410 Served</text>
+  <rect x="342" y="218" width="120" height="36" rx="10" fill="#ECFDF5"/>
+  <text x="358" y="241" fill="#047857" font-family="system-ui, sans-serif" font-size="15" font-weight="700">6 Volunteers</text>
+  <text x="76" y="308" fill="#6B7280" font-family="system-ui, sans-serif" font-size="14">Rice, Toor Dal, Cooking Oil, Jaggery &amp; Wheat Flour Bags</text>
+  <rect x="520" y="106" width="232" height="236" rx="22" fill="#111827"/>
+  <text x="546" y="148" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="13" font-weight="600">AUDIT SNAPSHOT</text>
+  <text x="546" y="190" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="34" font-weight="800">₹9,500</text>
+  <text x="546" y="220" fill="#FACC15" font-family="system-ui, sans-serif" font-size="14" font-weight="600">₹23.17 avg / person</text>
+  <line x1="546" y1="246" x2="726" y2="246" stroke="#374151"/>
+  <text x="546" y="278" fill="#D1D5DB" font-family="system-ui, sans-serif" font-size="13">Batch #AS-BLR-04</text>
+  <text x="546" y="304" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="13" font-weight="700">100% Receipt Logged</text>
+  <text x="48" y="405" fill="#854D0E" font-family="system-ui, sans-serif" font-size="15" font-weight="600">FeedOne India (AnnSeva) • Transparent Distribution Proof</text>
+</svg>

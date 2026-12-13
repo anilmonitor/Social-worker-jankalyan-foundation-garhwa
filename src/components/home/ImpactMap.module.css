@@ -1,0 +1,230 @@
+.section {
+  padding: 5rem 0;
+  background: var(--background);
+}
+
+.header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 3rem;
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary-hover);
+  background: var(--bg-soft);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 0.75rem;
+}
+
+.header h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  margin-bottom: 0.65rem;
+}
+
+.header p {
+  color: var(--text-muted);
+}
+
+.mapCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.mapVisual {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 400 / 460;
+  margin: 0 auto;
+  background: radial-gradient(circle at center, #fff7ed 0%, #ffffff 75%);
+  border-radius: var(--radius-lg);
+}
+
+.indiaSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cityPin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: white;
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.55rem 0.25rem 0.28rem;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  color: var(--text-main);
+  font-size: 0.75rem;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.pinDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  color: var(--primary-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pinSelected {
+  background: var(--text-main);
+  color: white;
+  border-color: var(--text-main);
+  z-index: 4;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.pinSelected .pinDot {
+  background: var(--primary);
+  color: white;
+}
+
+.pinLabel {
+  white-space: nowrap;
+}
+
+.detailsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cityPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cityPill {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cityPill:hover {
+  border-color: var(--primary);
+  color: var(--primary-hover);
+}
+
+.cityPillActive {
+  background: var(--grad-warm);
+  color: white;
+  border-color: transparent;
+}
+
+.activeCityCard {
+  background: var(--background);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+}
+
+.activeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.hubBadge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
+}
+
+.activeHeader h3 {
+  font-size: 1.5rem;
+}
+
+.cityPinBadge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #ffedd5;
+  color: var(--primary-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cityMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.metricBox {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.metricBox strong {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--text-main);
+}
+
+.metricBox span {
+  font-size: 0.75rem;
+  color: var(--text-soft);
+}
+
+.cityNote {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .mapCard {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .cityMetrics {
+    grid-template-columns: 1fr;
+  }
+  .pinLabel {
+    display: none;
+  }
+  .pinSelected .pinLabel {
+    display: inline;
+  }
+}

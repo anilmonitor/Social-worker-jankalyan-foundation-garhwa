@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bgM" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" rx="24" fill="url(#bgM)"/>
+  <circle cx="670" cy="110" r="130" fill="#34D399" fill-opacity="0.22"/>
+  <circle cx="110" cy="360" r="100" fill="#F97316" fill-opacity="0.14"/>
+  <rect x="48" y="44" width="218" height="36" rx="18" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <circle cx="72" cy="62" r="6" fill="#10B981"/>
+  <text x="88" y="67" fill="#065F46" font-family="system-ui, sans-serif" font-size="14" font-weight="700">COMMUNITY KITCHEN</text>
+  <rect x="48" y="106" width="440" height="236" rx="22" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <rect x="76" y="136" width="120" height="120" rx="18" fill="#059669"/>
+  <rect x="108" y="170" width="56" height="48" rx="10" fill="#FFFFFF"/>
+  <path d="M122 170V160M136 170V156M150 170V160" stroke="#A7F3D0" stroke-width="4" stroke-linecap="round"/>
+  <text x="220" y="164" fill="#111827" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Dadar Station West</text>
+  <text x="220" y="194" fill="#4B5563" font-family="system-ui, sans-serif" font-size="16" font-weight="500">Mumbai • Community Thali Seva</text>
+  <rect x="220" y="218" width="110" height="36" rx="10" fill="#ECFDF5"/>
+  <text x="236" y="241" fill="#047857" font-family="system-ui, sans-serif" font-size="15" font-weight="700">730 Meals</text>
+  <rect x="342" y="218" width="120" height="36" rx="10" fill="#FFF7ED"/>
+  <text x="358" y="241" fill="#C2410C" font-family="system-ui, sans-serif" font-size="15" font-weight="700">9 Volunteers</text>
+  <text x="76" y="308" fill="#6B7280" font-family="system-ui, sans-serif" font-size="14">Hot Chapati, Chana Masala, Pulao &amp; Biodegradable Boxes</text>
+  <rect x="520" y="106" width="232" height="236" rx="22" fill="#111827"/>
+  <text x="546" y="148" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="13" font-weight="600">AUDIT SNAPSHOT</text>
+  <text x="546" y="190" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="34" font-weight="800">₹14,600</text>
+  <text x="546" y="220" fill="#34D399" font-family="system-ui, sans-serif" font-size="14" font-weight="600">₹20.00 avg / meal</text>
+  <line x1="546" y1="246" x2="726" y2="246" stroke="#374151"/>
+  <text x="546" y="278" fill="#D1D5DB" font-family="system-ui, sans-serif" font-size="13">Batch #AS-MUM-02</text>
+  <text x="546" y="304" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="13" font-weight="700">100% Receipt Logged</text>
+  <text x="48" y="405" fill="#065F46" font-family="system-ui, sans-serif" font-size="15" font-weight="600">FeedOne India (AnnSeva) • Transparent Distribution Proof</text>
+</svg>
