@@ -396,18 +396,20 @@ function buildInitialSeed(): LocalDatabase {
   ];
 
   const { email: superEmail, password: superPassword } = getAdminConfig();
-  const admins: StoredLocalAdmin[] = [
-    {
-      _id: makeId(),
-      name: 'Super Admin',
-      email: superEmail,
-      passwordHash: hashPassword(superPassword),
-      role: 'super_admin',
-      isActive: true,
-      addedBy: 'system-seed',
-      createdAt: new Date(now - 30 * day).toISOString(),
-    },
-  ];
+  const admins: StoredLocalAdmin[] = superPassword
+    ? [
+        {
+          _id: makeId(),
+          name: 'Super Admin',
+          email: superEmail,
+          passwordHash: hashPassword(superPassword),
+          role: 'super_admin',
+          isActive: true,
+          addedBy: 'system-seed',
+          createdAt: new Date(now - 30 * day).toISOString(),
+        },
+      ]
+    : [];
 
   return { donations, expenses, foodListings, volunteers, admins };
 }
@@ -447,7 +449,7 @@ async function ensureMongoSeeded(): Promise<void> {
       await dbConnect();
       const { email: superEmail, password: superPassword } = getAdminConfig();
       const existingSuper = await AdminUser.findOne({ email: superEmail });
-      if (!existingSuper) {
+      if (!existingSuper && superPassword) {
         await AdminUser.create({
           name: 'Super Admin',
           email: superEmail,
@@ -456,7 +458,7 @@ async function ensureMongoSeeded(): Promise<void> {
           isActive: true,
           addedBy: 'system-seed',
         });
-      } else if (existingSuper.role !== 'super_admin' || !existingSuper.isActive) {
+      } else if (existingSuper && (existingSuper.role !== 'super_admin' || !existingSuper.isActive)) {
         existingSuper.role = 'super_admin';
         existingSuper.isActive = true;
         await existingSuper.save();
@@ -1342,7 +1344,7 @@ export async function authenticateAdmin(
 
     const matchesStored = verifyPassword(passwordInput, user.passwordHash);
     const matchesEnvSuper =
-      email === superEmail && passwordInput === superPassword;
+      Boolean(superPassword) && email === superEmail && passwordInput === superPassword;
 
     if (!matchesStored && matchesEnvSuper) {
       user.passwordHash = hashPassword(superPassword);
@@ -1369,7 +1371,8 @@ export async function authenticateAdmin(
   }
 
   const matchesStored = verifyPassword(passwordInput, admins[idx].passwordHash);
-  const matchesEnvSuper = email === superEmail && passwordInput === superPassword;
+  const matchesEnvSuper =
+    Boolean(superPassword) && email === superEmail && passwordInput === superPassword;
 
   if (!matchesStored && matchesEnvSuper) {
     admins[idx].passwordHash = hashPassword(superPassword);

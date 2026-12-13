@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import {
   ADMIN_COOKIE_NAME,
   createAdminSessionToken,
-  getAdminConfig,
   getAdminSession,
 } from '@/lib/auth';
 import { authenticateAdmin } from '@/lib/dataStore';
@@ -12,15 +11,10 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   try {
     const session = await getAdminSession();
-    const { email, usingDefaultPassword } = getAdminConfig();
     return NextResponse.json({
       authenticated: session.authenticated,
       email: session.email || null,
       role: session.role || null,
-      demoHint:
-        !session.authenticated && usingDefaultPassword && process.env.NODE_ENV !== 'production'
-          ? { email, defaultPasswordActive: true }
-          : null,
     });
   } catch (err) {
     console.error('Admin auth check error:', err);

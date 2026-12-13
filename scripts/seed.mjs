@@ -45,10 +45,13 @@ async function runSeed() {
   const uri = process.env.MONGODB_URI?.trim();
   const dbName = process.env.MONGODB_DB?.trim() || 'annseva';
   const superEmail = (process.env.ADMIN_EMAIL || 'anilarangi6@gmail.com').trim().toLowerCase();
-  const superPassword = process.env.ADMIN_PASSWORD || '';
+  const superPassword = process.env.ADMIN_PASSWORD?.trim();
 
   if (!uri || uri.includes('your_mongodb_uri_here')) {
     throw new Error('MONGODB_URI must be configured in .env before seeding MongoDB.');
+  }
+  if (!superPassword || superPassword.includes('your_strong_admin_password')) {
+    throw new Error('ADMIN_PASSWORD must be configured in .env before seeding MongoDB.');
   }
 
   console.log(`Connecting to MongoDB (${dbName})...`);

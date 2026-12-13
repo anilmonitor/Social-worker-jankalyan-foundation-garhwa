@@ -47,11 +47,6 @@ import {
 
 type AdminTab = 'overview' | 'expenses' | 'donations' | 'food' | 'volunteers' | 'admins';
 
-interface DemoHint {
-  email: string;
-  defaultPasswordActive: boolean;
-}
-
 interface ConfirmState {
   title: string;
   message: string;
@@ -71,7 +66,6 @@ export default function AdminPanel() {
   const [authenticated, setAuthenticated] = useState(false);
   const [adminEmail, setAdminEmail] = useState('');
   const [adminRole, setAdminRole] = useState<AdminRole>('admin');
-  const [demoHint, setDemoHint] = useState<DemoHint | null>(null);
 
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
   const [loginError, setLoginError] = useState('');
@@ -207,13 +201,11 @@ export default function AdminPanel() {
           authenticated: boolean;
           email: string | null;
           role: AdminRole | null;
-          demoHint: DemoHint | null;
         }>('/api/admin/auth');
         if (!active) return;
         setAuthenticated(res.data.authenticated);
         setAdminEmail(res.data.email || '');
         setAdminRole(res.data.role || 'admin');
-        setDemoHint(res.data.demoHint);
         setAuthChecked(true);
         if (res.data.authenticated) {
           await loadDashboardData();
@@ -605,24 +597,6 @@ export default function AdminPanel() {
               {loginLoading ? 'Signing in...' : 'Sign In to Dashboard'}
             </button>
           </form>
-
-          {demoHint?.defaultPasswordActive && (
-            <div className={styles.demoBox}>
-              <p>
-                <strong>Local Demo Credentials:</strong> <code>{demoHint.email}</code> /{' '}
-                <code>[Configured in .env]</code>
-              </p>
-              <button
-                type="button"
-                className={styles.quickFillBtn}
-                onClick={() =>
-                  setLoginForm({ email: demoHint.email, password: '' })
-                }
-              >
-                Auto-fill Credentials
-              </button>
-            </div>
-          )}
 
           <Link href="/" className={styles.backHomeLink}>
             <ArrowLeft size={15} /> Return to Public Website

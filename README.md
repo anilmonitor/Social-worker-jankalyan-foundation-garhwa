@@ -58,9 +58,9 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Optional | Cloudinary cloud name for proof image uploads. |
 | `CLOUDINARY_API_KEY` | Optional | Cloudinary API key. |
 | `CLOUDINARY_API_SECRET` | Optional | Cloudinary API secret. |
-| `ADMIN_EMAIL` | Optional | Admin login email (defaults to `anilarangi6@gmail.com`). |
-| `ADMIN_PASSWORD` | Optional | Admin login passcode (set via `.env` or deployment environment variables). |
-| `ADMIN_SECRET` | Optional | Long random secret used to sign admin session cookies (**override in production**). |
+| `ADMIN_EMAIL` | Optional | Super Admin login email (defaults to `anilarangi6@gmail.com`). |
+| `ADMIN_PASSWORD` | Required (Prod) | Admin login passcode set via `.env` or Vercel environment variables. |
+| `ADMIN_SECRET` | Recommended | Long random secret used to sign admin session cookies (falls back to a runtime random secret per server process if omitted). |
 
 ### 3. Run in development
 ```bash

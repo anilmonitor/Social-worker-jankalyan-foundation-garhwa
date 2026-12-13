@@ -4,16 +4,26 @@ import type { AdminRole } from '@/types';
 
 export const ADMIN_COOKIE_NAME = 'annseva_admin_session';
 
+const globalForAuth = globalThis as typeof globalThis & {
+  ephemeralAdminSecret?: string;
+};
+
+function getRuntimeFallbackSecret(): string {
+  if (!globalForAuth.ephemeralAdminSecret) {
+    globalForAuth.ephemeralAdminSecret = crypto.randomBytes(32).toString('hex');
+  }
+  return globalForAuth.ephemeralAdminSecret;
+}
+
 export function getAdminConfig() {
   const email = (process.env.ADMIN_EMAIL || 'anilarangi6@gmail.com').trim().toLowerCase();
-  const password = process.env.ADMIN_PASSWORD || '';
+  const password = process.env.ADMIN_PASSWORD?.trim() || '';
   const secret =
-    process.env.ADMIN_SECRET ||
-    process.env.AUTH_SECRET ||
-    '';
-  const usingDefaultPassword = !process.env.ADMIN_PASSWORD;
+    process.env.ADMIN_SECRET?.trim() ||
+    process.env.AUTH_SECRET?.trim() ||
+    getRuntimeFallbackSecret();
 
-  return { email, password, secret, usingDefaultPassword };
+  return { email, password, secret };
 }
 
 export function hashPassword(password: string): string {
@@ -84,6 +94,7 @@ export function verifyEnvSuperAdminCredentials(
   passwordInput: string
 ): boolean {
   const { email, password } = getAdminConfig();
+  if (!password) return false;
   const normalizedEmail = emailInput.trim().toLowerCase();
 
   const emailBuf = Buffer.from(normalizedEmail);
