@@ -1,4 +1,5 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import dbConnect, { isMongoConfigured } from '@/lib/db';
@@ -29,7 +30,10 @@ interface LocalDatabase {
   volunteers: VolunteerRecord[];
 }
 
-const DATA_DIR = path.join(process.cwd(), '.data');
+const DATA_DIR =
+  process.env.VERCEL === '1'
+    ? path.join(os.tmpdir(), 'annseva-data')
+    : path.join(process.cwd(), '.data');
 const DATA_FILE = path.join(DATA_DIR, 'annseva-db.json');
 
 const globalForStore = globalThis as typeof globalThis & {

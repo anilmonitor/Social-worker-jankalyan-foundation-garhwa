@@ -9,6 +9,8 @@ import {
 import { getAdminSession } from '@/lib/auth';
 import type { FoodStatus, FoodType } from '@/types';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(req: Request) {
   try {
     const data = (await req.json()) as {

@@ -8,6 +8,8 @@ import {
 import { getAdminSession } from '@/lib/auth';
 import type { ExpenseCategory } from '@/types';
 
+export const dynamic = 'force-dynamic';
+
 const ALLOWED_CATEGORIES: ExpenseCategory[] = [
   'Meals',
   'Groceries',

@@ -5,6 +5,8 @@ import crypto from 'crypto';
 import { v2 as cloudinary } from 'cloudinary';
 import { getAdminSession } from '@/lib/auth';
 
+export const dynamic = 'force-dynamic';
+
 const UPLOAD_DIR = path.join(process.cwd(), '.data', 'uploads');
 const ALLOWED_MIME = new Map<string, string>([
   ['image/jpeg', 'jpg'],
@@ -101,6 +103,19 @@ export async function POST(req: Request) {
         folder: 'annseva-proofs',
       });
       return NextResponse.json({ success: true, url: result.secure_url });
+    }
+
+    // On Vercel serverless, filesystem is read-only/ephemeral across invocations;
+    // return an inline data URL when Cloudinary isn't configured.
+    if (process.env.VERCEL === '1') {
+      if (file.size > 1.5 * 1024 * 1024) {
+        return NextResponse.json(
+          { error: 'Image must be under 1.5MB without Cloudinary configured' },
+          { status: 400 }
+        );
+      }
+      const dataUrl = `data:${file.type};base64,${buffer.toString('base64')}`;
+      return NextResponse.json({ success: true, url: dataUrl });
     }
 
     if (!fs.existsSync(UPLOAD_DIR)) {

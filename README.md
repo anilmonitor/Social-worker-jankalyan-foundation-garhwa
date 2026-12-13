@@ -102,6 +102,7 @@ npm run start
 
 ## API Overview
 
+- `GET /api/health` — Healthcheck returning storage mode (`mongodb` or `local`) and timestamp
 - `GET /api/stats` — Aggregated donations, expenses, meals served, balance, city breakdown, and recent drives
 - `GET / POST / DELETE /api/donations` — List donations & top donors, record contribution, delete entry (admin)
 - `GET / POST / PATCH / DELETE /api/expenses` — List expenses, create/edit/delete expense logs (admin)
@@ -109,6 +110,24 @@ npm run start
 - `GET / POST / PATCH / DELETE /api/volunteers` — Public summary or admin list, apply (duplicate phone protected), approve/pause/delete (admin)
 - `GET / POST / DELETE /api/admin/auth` — Session check, login, logout
 - `GET / POST /api/upload` — Serve uploaded proof images and upload new proof files (admin)
+
+---
+
+## Deploying to Vercel
+
+This project is pre-configured for zero-friction **Vercel** deployment:
+- **Framework Preset**: Next.js (auto-detected)
+- **Build Command**: `npm run build` (`next build --webpack`)
+- **Output Directory**: `.next` (default)
+- **Serverless Storage**: Connect **MongoDB Atlas** (`MONGODB_URI`) and **Cloudinary** for permanent cloud persistence across Vercel serverless functions. If `MONGODB_URI` is omitted during initial preview, the app safely falls back to `/tmp/annseva-data` and in-memory state without filesystem errors, and image uploads fall back to inline data URLs.
+
+### Recommended Vercel Environment Variables
+Add these in **Vercel Project Settings → Environment Variables**:
+- `MONGODB_URI` (MongoDB Atlas connection string — **recommended for production**)
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD`
+- `ADMIN_SECRET`
+- `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (optional for cloud proof uploads)
 
 ---
 

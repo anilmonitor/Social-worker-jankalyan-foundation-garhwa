@@ -7,6 +7,8 @@ import {
   verifyAdminCredentials,
 } from '@/lib/auth';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     const session = await getAdminSession();
@@ -51,10 +53,13 @@ export async function POST(req: Request) {
       email: email.toLowerCase(),
     });
 
+    const isHttps =
+      req.headers.get('x-forwarded-proto') === 'https' || req.url.startsWith('https://');
+
     response.cookies.set(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      secure: isHttps,
       path: '/',
       maxAge: 60 * 60 * 24 * 7,
     });

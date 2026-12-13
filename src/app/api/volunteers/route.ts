@@ -9,6 +9,8 @@ import {
 import { getAdminSession } from '@/lib/auth';
 import type { VolunteerInterest, VolunteerStatus } from '@/types';
 
+export const dynamic = 'force-dynamic';
+
 const ALLOWED_INTERESTS: VolunteerInterest[] = [
   'distribution',
   'verification',

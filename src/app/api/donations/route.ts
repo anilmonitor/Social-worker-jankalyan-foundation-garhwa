@@ -3,6 +3,8 @@ import { createDonation, listDonations, removeDonation } from '@/lib/dataStore';
 import { getAdminSession } from '@/lib/auth';
 import type { PaymentMethod } from '@/types';
 
+export const dynamic = 'force-dynamic';
+
 const ALLOWED_METHODS: PaymentMethod[] = ['UPI', 'Card', 'NetBanking', 'Cash'];
 
 export async function POST(req: Request) {
