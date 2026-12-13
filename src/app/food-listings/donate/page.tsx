@@ -1,13 +1,21 @@
+import type { Metadata } from 'next';
 import Navbar from '@/components/ui/Navbar';
 import Footer from '@/components/ui/Footer';
 import FoodListingForm from '@/components/food/FoodListingForm';
+import { buildPageMetadata } from '@/lib/seo';
 import styles from '../food.module.css';
 
-export const metadata = {
-  title: 'Share Surplus Food | FeedOne India (AnnSeva)',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Share Surplus Food (Bacha Hua Khana Share Karein)',
   description:
-    'Submit your surplus food details so volunteers, shelters, or NGOs can collect and distribute it safely.',
-};
+    'Shaadi, party ya restaurant ka bacha hua taaza khana waste na hone dein. Social Worker Jankalyan Foundation Garhwa ke saath surplus food list karein aur zarooratmand tak pahunchayein.',
+  path: '/food-listings/donate',
+  extraKeywords: [
+    'share surplus food Garhwa',
+    'bacha hua khana donate karein',
+    'zero food waste Garhwa Jharkhand',
+  ],
+});
 
 export default function DonateFoodPage() {
   return (
@@ -16,11 +24,13 @@ export default function DonateFoodPage() {
       <section className={styles.heroSection}>
         <div className="container">
           <div className={styles.heroInner}>
-            <span className={styles.heroBadge}>Zero Food Waste Mission</span>
+            <span className={styles.heroBadge}>
+              Zero Food Waste • Garhwa Ranka More &amp; India
+            </span>
             <h1>Share Surplus Food</h1>
             <p>
-              Your small act of kindness can fill dozens of empty stomachs tonight. List
-              fresh surplus meals for verified pickup.
+              Khana waste na hone dein — aapki ek chhoti si koshish aaj raat kisi bhukhe ka
+              pet bhar sakti hai. List fresh surplus meals for verified pickup.
             </p>
           </div>
         </div>

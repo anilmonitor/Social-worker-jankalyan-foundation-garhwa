@@ -134,6 +134,17 @@ function buildInitialSeed(): LocalDatabase {
   const expenses: ExpenseRecord[] = [
     {
       _id: makeId(),
+      amount: 13000,
+      purpose: 'Evening Khichdi & Meal Seva — Ranka More, Garhwa',
+      category: 'Meals',
+      peopleServed: 650,
+      location: 'Ranka More, Garhwa',
+      proofImage: '/images/proof-garhwa.svg',
+      date: new Date(now - 1 * day).toISOString(),
+      createdAt: new Date(now - 1 * day).toISOString(),
+    },
+    {
+      _id: makeId(),
       amount: 18400,
       purpose: 'Fresh Dal, Rice & Sabzi Meal Drive — LNJP Hospital Gate',
       category: 'Meals',
@@ -190,6 +201,25 @@ function buildInitialSeed(): LocalDatabase {
   ];
 
   const foodListings: FoodListingRecord[] = [
+    {
+      _id: makeId(),
+      donorName: 'Jankalyan Community Kitchen — Ranka More',
+      foodType: 'Veg',
+      description: 'Freshly cooked Chawal, Dal Tadka, Sabzi & Roti packets ready for Garhwa distribution',
+      quantity: 95,
+      location: {
+        address: 'Near Ranka More Chowk, Garhwa, Jharkhand',
+        city: 'Garhwa',
+        lat: 24.1604,
+        lng: 83.8058,
+      },
+      pickupStartTime: new Date(now + 30 * 60 * 1000).toISOString(),
+      pickupEndTime: new Date(now + 5 * hour).toISOString(),
+      contactNumber: '+91 98351 40219',
+      status: 'Available',
+      isVerified: true,
+      createdAt: new Date(now - 1 * hour).toISOString(),
+    },
     {
       _id: makeId(),
       donorName: 'Annapurna Caterers & Banquet',
@@ -1163,6 +1193,7 @@ export async function removeVolunteer(id: string): Promise<boolean> {
 
 function normalizeCityName(raw: string): string {
   const lower = raw.trim().toLowerCase();
+  if (lower.includes('garhwa') || lower.includes('ranka')) return 'Garhwa';
   if (lower.includes('delhi')) return 'Delhi';
   if (lower.includes('mumbai')) return 'Mumbai';
   if (lower.includes('hyderabad')) return 'Hyderabad';

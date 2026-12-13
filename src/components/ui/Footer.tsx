@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import styles from './Footer.module.css';
-import { Heart, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { Globe, Heart, Mail, MapPin, ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -13,13 +13,14 @@ export default function Footer() {
                 <Heart size={20} fill="var(--primary)" color="var(--primary)" />
               </div>
               <div>
-                <h3>FeedOne India</h3>
-                <span>AnnSeva • अन्न सेवा</span>
+                <h3>Social Worker Jankalyan Foundation</h3>
+                <span>Garhwa • Food for Hunger • AnnSeva</span>
               </div>
             </div>
             <p className={styles.mission}>
-              &ldquo;If you cannot feed 100 people, feed one.&rdquo; A community-driven movement
-              bringing 100% transparent donations and zero-waste food sharing across India.
+              &ldquo;Bhookh Mitao, Muskaan Baanto — Ek garam thali kisi ki zindagi badal
+              sakti hai.&rdquo; Serving Ranka More, Garhwa (Jharkhand) and communities
+              across India with 100% transparent donations and zero-waste food rescue.
             </p>
             <div className={styles.trustBadges}>
               <span>
@@ -35,7 +36,7 @@ export default function Footer() {
             <h4>For Supporters</h4>
             <ul>
               <li>
-                <Link href="/donate">Donate Funds (₹10+)</Link>
+                <Link href="/donate">Donate Meals (₹10+)</Link>
               </li>
               <li>
                 <Link href="/food-listings/donate">Share Surplus Food</Link>
@@ -50,24 +51,38 @@ export default function Footer() {
           </div>
 
           <div className={styles.linkCol}>
-            <h4>For Field &amp; Community</h4>
+            <h4>Community &amp; Transparency</h4>
             <ul>
               <li>
                 <Link href="/food-listings">Find Verified Food Near You</Link>
               </li>
               <li>
-                <Link href="/transparency">Distribution Photo Proofs</Link>
+                <Link href="/transparency">Garhwa &amp; India Photo Proofs</Link>
               </li>
               <li>
                 <Link href="/admin">Admin &amp; Verification Portal</Link>
+              </li>
+              <li>
+                <a href="/sitemap.xml">Sitemap</a> • <a href="/robots.txt">Robots.txt</a>
               </li>
             </ul>
           </div>
 
           <div className={styles.linkCol}>
-            <h4>Active Hubs &amp; Contact</h4>
+            <h4>Head Office &amp; Hubs</h4>
             <p className={styles.contactLine}>
-              <MapPin size={15} /> Mumbai • Delhi • Hyderabad • Bengaluru • Pune
+              <MapPin size={15} /> Ranka More, Garhwa, Jharkhand • Delhi • Mumbai •
+              Hyderabad • Bengaluru
+            </p>
+            <p className={styles.contactLine}>
+              <Globe size={15} />{' '}
+              <a
+                href="https://socialworkergarhwa.xpertbite.in"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                socialworkergarhwa.xpertbite.in
+              </a>
             </p>
             <p className={styles.contactLine}>
               <Mail size={15} />{' '}
@@ -77,8 +92,11 @@ export default function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <p>© {new Date().getFullYear()} FeedOne India (AnnSeva). Built for humanity.</p>
-          <p>हर दान की पूरी पारदर्शिता • Transparent Meal Drives</p>
+          <p>
+            © {new Date().getFullYear()} Social Worker Jankalyan Foundation Garhwa
+            (socialworkergarhwa).
+          </p>
+          <p>Food for Hunger • हर दान की पूरी पारदर्शिता • Garhwa Ranka More</p>
         </div>
       </div>
     </footer>

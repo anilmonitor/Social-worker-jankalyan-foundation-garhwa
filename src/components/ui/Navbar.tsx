@@ -49,8 +49,8 @@ export default function Navbar() {
               <Heart size={20} fill="var(--primary)" color="var(--primary)" />
             </div>
             <div className={styles.logoText}>
-              <span className={styles.mainTitle}>FeedOne</span>
-              <span className={styles.subTitle}>AnnSeva India</span>
+              <span className={styles.mainTitle}>AnnSeva</span>
+              <span className={styles.subTitle}>Jankalyan Garhwa</span>
             </div>
           </Link>
 
@@ -115,8 +115,8 @@ export default function Navbar() {
               <Heart size={18} fill="var(--primary)" color="var(--primary)" />
             </div>
             <div className={styles.logoText}>
-              <span className={styles.mainTitle}>FeedOne</span>
-              <span className={styles.subTitle}>AnnSeva India</span>
+              <span className={styles.mainTitle}>AnnSeva</span>
+              <span className={styles.subTitle}>Jankalyan Garhwa</span>
             </div>
           </div>
           <button

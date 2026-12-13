@@ -65,22 +65,24 @@ export default function Hero() {
           <div className={styles.content}>
             <div className={styles.badge}>
               <Sparkles size={15} />
-              <span>AnnSeva • अन्न सेवा • 100% Transparent Mission</span>
+              <span>Social Worker Jankalyan Foundation Garhwa • Ranka More • AnnSeva</span>
             </div>
 
             <h1 className={styles.title}>
-              If you cannot feed 100 people, <br />
-              <span className={styles.highlight}>Feed One.</span>
+              Food for Hunger — <br />
+              <span className={styles.highlight}>Feed One Today.</span>
             </h1>
 
             <p className={styles.description}>
-              Connecting compassionate Indians directly with verified community kitchens,
-              surplus food drives, and real-time meal distribution proofs.
+              Garhwa Ranka More se poore India tak — aapka ek chhota sa yogdaan kisi
+              bhukhe ko garam khana aur nayi ummeed de sakta hai. 100% transparent
+              donations &amp; verified photo proofs.
             </p>
 
             <div className={styles.hindiQuotes}>
               <p>❂ हे ईश्वर मुझे अधिक लेने के नहीं, अधिक देने के योग्य बनाओ</p>
               <p>❂ यदि आप सौ लोगों को भोजन नहीं दे सकते तो सिर्फ एक को भोजन दीजिए</p>
+              <p>❂ Ek koshish insaniyat ke naam — Food for Hunger, Garhwa Ranka More.</p>
             </div>
 
             <div className={styles.actions}>

@@ -24,7 +24,7 @@ const PRESETS = [
   { amount: 2500, meals: 125 },
 ];
 
-const QUICK_CITIES = ['Mumbai', 'Delhi', 'Hyderabad', 'Bengaluru', 'Pune'];
+const QUICK_CITIES = ['Garhwa', 'Mumbai', 'Delhi', 'Hyderabad', 'Bengaluru'];
 
 interface DonationFormProps {
   initialAmount?: string;

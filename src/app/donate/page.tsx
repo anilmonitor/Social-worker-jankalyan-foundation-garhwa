@@ -1,16 +1,24 @@
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Navbar from '@/components/ui/Navbar';
 import Footer from '@/components/ui/Footer';
 import DonationForm from '@/components/donations/DonationForm';
 import DonationFormWithParams from '@/components/donations/DonationFormWithParams';
+import { buildPageMetadata } from '@/lib/seo';
 import styles from './donate.module.css';
 import { CheckCircle2, HeartHandshake, ReceiptText, ShieldCheck } from 'lucide-react';
 
-export const metadata = {
-  title: 'Safe Donation | FeedOne India (AnnSeva)',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Donate Meals Online (Food for Hunger) | Safe Donation',
   description:
-    'Contribute to help feed the hungry. 100% of your donation goes directly to food procurement and meal distribution.',
-};
+    '₹20 me 1 bhukhe ko garam khana. Support Social Worker Jankalyan Foundation Garhwa (Ranka More, Jharkhand) with 100% transparent meal donations and instant digital receipts.',
+  path: '/donate',
+  extraKeywords: [
+    'donate food online Garhwa',
+    'donate 20 rupees meal India',
+    'bhukho ko khana daan karein',
+  ],
+});
 
 export default function DonatePage() {
   return (
@@ -18,11 +26,13 @@ export default function DonatePage() {
       <Navbar />
       <section className={styles.header}>
         <div className="container">
-          <span className={styles.badge}>AnnSeva Direct Aid</span>
+          <span className={styles.badge}>
+            Social Worker Jankalyan Foundation Garhwa • Food for Hunger
+          </span>
           <h1>Support Our Hunger-Free Mission</h1>
           <p>
-            Every ₹20 sponsors one fresh, nutritious meal. Instant digital receipt
-            generated immediately upon contribution.
+            Sirf ₹20 me 1 zarooratmand ko garam aur taaza bhojan. Instant digital receipt
+            generated immediately — 100% direct meal impact.
           </p>
         </div>
       </section>
@@ -32,7 +42,7 @@ export default function DonatePage() {
           <div className={styles.donateGrid}>
             <div className={styles.trustSide}>
               <div className={styles.guideCard}>
-                <h3>How Your Contribution Helps</h3>
+                <h3>Aapka Yogdaan Kaise Madad Karta Hai</h3>
                 <div className={styles.tierList}>
                   <div className={styles.tier}>
                     <strong>₹100</strong>
@@ -40,7 +50,7 @@ export default function DonatePage() {
                   </div>
                   <div className={styles.tier}>
                     <strong>₹500</strong>
-                    <span>25 meals distributed outside city hospitals &amp; shelters</span>
+                    <span>25 meals near Ranka More Garhwa, hospitals &amp; shelters</span>
                   </div>
                   <div className={styles.tier}>
                     <strong>₹1,000</strong>
@@ -48,7 +58,7 @@ export default function DonatePage() {
                   </div>
                   <div className={styles.tier}>
                     <strong>₹2,500</strong>
-                    <span>125 meals or dry ration kits for vulnerable families</span>
+                    <span>125 meals or dry ration kits for needy families</span>
                   </div>
                 </div>
               </div>
@@ -58,28 +68,28 @@ export default function DonatePage() {
                   <ShieldCheck size={22} color="var(--accent)" />
                   <div>
                     <h4>Zero Admin Deduction</h4>
-                    <p>100% of public funds go straight to food drives &amp; packaging.</p>
+                    <p>100% public funds go straight to food drives &amp; packaging.</p>
                   </div>
                 </div>
                 <div className={styles.assuranceItem}>
                   <ReceiptText size={22} color="var(--primary-hover)" />
                   <div>
                     <h4>Instant Verifiable Receipt</h4>
-                    <p>Print, download PDF, or share your verified impact card.</p>
+                    <p>Turant PDF print karein ya WhatsApp par impact share karein.</p>
                   </div>
                 </div>
                 <div className={styles.assuranceItem}>
                   <HeartHandshake size={22} color="#2563eb" />
                   <div>
                     <h4>Public Photo Audit</h4>
-                    <p>See every distribution drive logged in our Transparency Dashboard.</p>
+                    <p>Har drive ki photo proof Transparency Dashboard me live dikhti hai.</p>
                   </div>
                 </div>
                 <div className={styles.assuranceItem}>
                   <CheckCircle2 size={22} color="#d97706" />
                   <div>
-                    <h4>Community Verified</h4>
-                    <p>Active drives monitored across Mumbai, Delhi, Hyderabad &amp; more.</p>
+                    <h4>Garhwa &amp; Pan-India Seva</h4>
+                    <p>Ranka More Garhwa se Delhi, Mumbai, Hyderabad tak active network.</p>
                   </div>
                 </div>
               </div>

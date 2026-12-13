@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bgG" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" rx="24" fill="url(#bgG)"/>
+  <circle cx="675" cy="95" r="135" fill="#F97316" fill-opacity="0.18"/>
+  <circle cx="115" cy="365" r="105" fill="#10B981" fill-opacity="0.14"/>
+  <rect x="48" y="44" width="290" height="36" rx="18" fill="#FFFFFF" stroke="#FDBA74"/>
+  <circle cx="72" cy="62" r="6" fill="#059669"/>
+  <text x="88" y="67" fill="#9A3412" font-family="system-ui, sans-serif" font-size="14" font-weight="700">GARHWA RANKA MORE DRIVE</text>
+  <rect x="48" y="106" width="440" height="236" rx="22" fill="#FFFFFF" stroke="#FDBA74" stroke-width="2"/>
+  <rect x="76" y="136" width="120" height="120" rx="18" fill="#EA580C"/>
+  <path d="M108 206C108 189 121 178 136 178C151 178 164 189 164 206H108Z" fill="#FFFFFF"/>
+  <rect x="102" y="209" width="68" height="8" rx="4" fill="#FFEDD5"/>
+  <circle cx="136" cy="171" r="5" fill="#FFFFFF"/>
+  <text x="220" y="164" fill="#111827" font-family="system-ui, sans-serif" font-size="23" font-weight="800">Ranka More, Garhwa</text>
+  <text x="220" y="194" fill="#4B5563" font-family="system-ui, sans-serif" font-size="15" font-weight="500">Jharkhand • Food for Hunger Seva</text>
+  <rect x="220" y="218" width="110" height="36" rx="10" fill="#ECFDF5"/>
+  <text x="235" y="241" fill="#047857" font-family="system-ui, sans-serif" font-size="15" font-weight="700">650 Meals</text>
+  <rect x="342" y="218" width="125" height="36" rx="10" fill="#FFF7ED"/>
+  <text x="355" y="241" fill="#C2410C" font-family="system-ui, sans-serif" font-size="15" font-weight="700">10 Volunteers</text>
+  <text x="76" y="308" fill="#6B7280" font-family="system-ui, sans-serif" font-size="14">Hot Khichdi, Sabzi, Chawal &amp; Clean Drinking Water near Ranka More</text>
+  <rect x="520" y="106" width="232" height="236" rx="22" fill="#111827"/>
+  <text x="546" y="148" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="13" font-weight="600">AUDIT SNAPSHOT</text>
+  <text x="546" y="190" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="34" font-weight="800">₹13,000</text>
+  <text x="546" y="220" fill="#34D399" font-family="system-ui, sans-serif" font-size="14" font-weight="600">₹20.00 avg / meal</text>
+  <line x1="546" y1="246" x2="726" y2="246" stroke="#374151"/>
+  <text x="546" y="278" fill="#D1D5DB" font-family="system-ui, sans-serif" font-size="13">Batch #JKL-GHW-01</text>
+  <text x="546" y="304" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="13" font-weight="700">100% Receipt Logged</text>
+  <text x="48" y="405" fill="#7C2D12" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Social Worker Jankalyan Foundation Garhwa • Verified Proof</text>
+</svg>

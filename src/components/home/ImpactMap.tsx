@@ -15,6 +15,7 @@ interface CityNode {
 }
 
 const CITY_NODES: CityNode[] = [
+  { name: 'Garhwa', x: 60, y: 44, fallbackMeals: 650, fallbackVolunteers: 10, fallbackDrives: 4 },
   { name: 'Delhi', x: 38, y: 26, fallbackMeals: 920, fallbackVolunteers: 14, fallbackDrives: 6 },
   { name: 'Jaipur', x: 30, y: 36, fallbackMeals: 420, fallbackVolunteers: 7, fallbackDrives: 3 },
   { name: 'Kolkata', x: 74, y: 47, fallbackMeals: 540, fallbackVolunteers: 9, fallbackDrives: 4 },
@@ -25,7 +26,7 @@ const CITY_NODES: CityNode[] = [
 ];
 
 export default function ImpactMap() {
-  const [selectedCity, setSelectedCity] = useState<string>('Delhi');
+  const [selectedCity, setSelectedCity] = useState<string>('Garhwa');
   const [cityStats, setCityStats] = useState<CityImpactRecord[]>([]);
 
   useEffect(() => {

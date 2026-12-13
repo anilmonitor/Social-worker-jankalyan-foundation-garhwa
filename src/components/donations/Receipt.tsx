@@ -64,8 +64,8 @@ export default function Receipt({ donation }: ReceiptProps) {
               🥘
             </span>
             <div>
-              <h3>FeedOne India</h3>
-              <p>AnnSeva Foundation</p>
+              <h3>Jankalyan Foundation</h3>
+              <p>Garhwa • Food for Hunger (AnnSeva)</p>
             </div>
           </div>
           <div className={styles.status}>
