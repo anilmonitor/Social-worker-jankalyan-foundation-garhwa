@@ -40,7 +40,8 @@
 }
 
 .loginCard h1 {
-  font-size: 1.75rem;
+  font-size: 1.42rem;
+  line-height: 1.25;
   margin-bottom: 0.45rem;
   color: var(--text-main);
 }
@@ -159,16 +160,19 @@
 }
 
 .sidebar {
-  background: #0f172a;
-  color: white;
+  background: var(--surface);
+  color: var(--text-main);
   border-right: 1px solid var(--border);
   padding: 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 1.25rem;
   position: sticky;
   top: 0;
   height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .adminInfo {
@@ -176,7 +180,7 @@
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 1.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--border);
   padding-bottom: 1.25rem;
 }
 
@@ -190,7 +194,8 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: rgba(249, 115, 22, 0.18);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-warm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -198,13 +203,15 @@
 }
 
 .adminInfo h2 {
-  font-size: 1.15rem;
-  color: #ffffff;
+  font-size: 0.94rem;
+  line-height: 1.25;
+  color: var(--text-main);
+  margin-bottom: 0.15rem;
 }
 
 .adminInfo p {
   font-size: 0.76rem;
-  color: #94a3b8;
+  color: var(--text-soft);
   word-break: break-all;
 }
 
@@ -215,8 +222,9 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  background: rgba(16, 185, 129, 0.16);
-  color: #34d399;
+  background: var(--badge-emerald-bg);
+  color: var(--badge-emerald-text);
+  border: 1px solid var(--badge-emerald-border);
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
 }
@@ -280,8 +288,9 @@
 
 .closeDrawerBtn {
   display: none;
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border);
   width: 34px;
   height: 34px;
   border-radius: 8px;
@@ -300,7 +309,7 @@
   text-align: left;
   padding: 0.82rem 0.95rem;
   background: transparent;
-  color: #cbd5e1;
+  color: var(--text-muted);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
@@ -310,13 +319,13 @@
 }
 
 .sideNav button:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: white;
+  background: var(--bg-subtle);
+  color: var(--text-main);
 }
 
 .sideNav button.active {
-  background: rgba(249, 115, 22, 0.18);
-  color: #fb923c;
+  background: var(--bg-soft);
+  color: var(--primary-deep);
 }
 
 .navBadge {
@@ -334,7 +343,7 @@
   flex-direction: column;
   gap: 0.6rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--border);
 }
 
 .sidebarThemeRow {
@@ -345,7 +354,7 @@
   padding: 0.25rem 0.2rem;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--text-muted);
 }
 
 .viewSiteBtn,
@@ -361,13 +370,15 @@
 }
 
 .viewSiteBtn {
-  background: rgba(255, 255, 255, 0.08);
-  color: white;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border);
 }
 
 .logoutBtn {
-  background: rgba(239, 68, 68, 0.16);
-  color: #fca5a5;
+  background: var(--badge-red-bg);
+  color: var(--badge-red-text);
+  border: 1px solid var(--badge-red-border);
 }
 
 .mainContent {
@@ -931,11 +942,11 @@
     position: sticky;
     top: 0;
     z-index: 900;
-    background: #0f172a;
-    color: white;
+    background: var(--surface);
+    color: var(--text-main);
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: var(--shadow-md);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
   }
 
   .mobileRightActions {
@@ -984,8 +995,9 @@
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    border: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1004,7 +1016,7 @@
 
   .mobileTitleWrap span {
     font-size: 0.68rem;
-    color: #fb923c;
+    color: var(--primary-hover);
     letter-spacing: 0.1em;
     font-weight: 700;
   }
@@ -1015,6 +1027,8 @@
     inset: 0;
     background: rgba(15, 23, 42, 0.5);
     z-index: 990;
+    touch-action: none;
+    overscroll-behavior: none;
   }
 
   .sidebar {
@@ -1022,8 +1036,14 @@
     top: 0;
     left: 0;
     bottom: 0;
+    height: 100dvh;
+    max-height: 100dvh;
     width: min(290px, 84vw);
     z-index: 1000;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
     transform: translateX(-105%);
     transition: transform 0.25s ease;
   }

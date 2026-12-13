@@ -45,13 +45,17 @@ export default function Navbar() {
     <>
       <header className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`}>
         <div className={`container ${styles.navInner}`}>
-          <Link href="/" className={styles.logo} aria-label="FeedOne India Home">
+          <Link
+            href="/"
+            className={styles.logo}
+            aria-label="Social Worker Jankalyan Foundation Garhwa Home"
+          >
             <div className={styles.logoIcon}>
               <Heart size={20} fill="var(--primary)" color="var(--primary)" />
             </div>
             <div className={styles.logoText}>
-              <span className={styles.mainTitle}>AnnSeva</span>
-              <span className={styles.subTitle}>Jankalyan Garhwa</span>
+              <span className={styles.mainTitle}>Social Worker Jankalyan</span>
+              <span className={styles.subTitle}>Foundation Garhwa</span>
             </div>
           </Link>
 
@@ -118,8 +122,8 @@ export default function Navbar() {
               <Heart size={18} fill="var(--primary)" color="var(--primary)" />
             </div>
             <div className={styles.logoText}>
-              <span className={styles.mainTitle}>AnnSeva</span>
-              <span className={styles.subTitle}>Jankalyan Garhwa</span>
+              <span className={styles.mainTitle}>Social Worker Jankalyan</span>
+              <span className={styles.subTitle}>Foundation Garhwa</span>
             </div>
           </div>
           <button

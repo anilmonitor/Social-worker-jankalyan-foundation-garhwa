@@ -80,7 +80,7 @@ export default function ImpactMap() {
               viewBox="0 0 400 460"
               className={styles.indiaSvg}
               role="img"
-              aria-label="Interactive map of India showing active AnnSeva cities"
+              aria-label="Interactive map of India showing active Social Worker Jankalyan Foundation Garhwa hubs"
             >
               <defs>
                 <linearGradient id="indiaFill" x1="0" y1="0" x2="1" y2="1">

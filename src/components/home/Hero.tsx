@@ -21,9 +21,26 @@ const PRESET_AMOUNTS = [
   { amount: 2500, meals: 125, label: '₹2,500' },
 ];
 
+const ROTATING_PHRASES = [
+  'Food for Nearby People',
+  'Food for Needy People',
+  'Food for Hunger',
+  'Fresh Meals Daily',
+  'Zero Hunger Garhwa',
+  'Share Surplus Food',
+];
+
 export default function Hero() {
   const [selectedAmount, setSelectedAmount] = useState(500);
+  const [phraseIndex, setPhraseIndex] = useState(0);
   const [stats, setStats] = useState<StatsRecord | null>(null);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setPhraseIndex((prev) => (prev + 1) % ROTATING_PHRASES.length);
+    }, 2600);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -65,12 +82,22 @@ export default function Hero() {
           <div className={styles.content}>
             <div className={styles.badge}>
               <Sparkles size={15} />
-              <span>Social Worker Jankalyan Foundation Garhwa • Ranka More • AnnSeva</span>
+              <span>Ranka More, Garhwa • Jharkhand &amp; India</span>
             </div>
 
             <h1 className={styles.title}>
-              Food for Hunger — <br />
-              <span className={styles.highlight}>Feed One Today.</span>
+              <span className={styles.orgTitle}>
+                Social Worker Jankalyan Foundation Garhwa
+              </span>
+              <span className={styles.rotatingSlot} aria-live="polite">
+                <span
+                  key={phraseIndex}
+                  className={styles.rotatingWord}
+                  data-hero-rotating="true"
+                >
+                  {ROTATING_PHRASES[phraseIndex]}
+                </span>
+              </span>
             </h1>
 
             <p className={styles.description}>

@@ -55,15 +55,58 @@
 }
 
 .title {
-  font-size: clamp(2.25rem, 4.4vw, 3.85rem);
-  line-height: 1.08;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
   margin-bottom: 1.25rem;
   color: var(--text-main);
 }
 
-.highlight {
-  color: var(--primary-hover);
-  position: relative;
+.orgTitle {
+  display: block;
+  font-size: clamp(1.75rem, 3.5vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.rotatingSlot {
+  display: flex;
+  align-items: center;
+  min-height: 3.1rem;
+  max-width: 100%;
+}
+
+.rotatingWord {
+  display: inline-block;
+  font-size: clamp(1.2rem, 2.5vw, 2.05rem);
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--primary-deep);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-warm);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-md);
+  max-width: 100%;
+  animation: phraseEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes phraseEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotatingWord {
+    animation: none;
+  }
 }
 
 .description {
@@ -332,6 +375,13 @@
 @media (max-width: 640px) {
   .hero {
     padding: 6.25rem 0 3.25rem;
+  }
+  .rotatingSlot {
+    min-height: 3.4rem;
+  }
+  .rotatingWord {
+    font-size: clamp(1.1rem, 4.6vw, 1.45rem);
+    padding: 0.32rem 0.75rem;
   }
   .stats {
     grid-template-columns: repeat(2, 1fr);

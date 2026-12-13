@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const alt =
-  'Social Worker Jankalyan Foundation Garhwa — Food for Hunger (AnnSeva)';
+  'Social Worker Jankalyan Foundation Garhwa — Food for Hunger';
 
 export const size = {
   width: 1200,
@@ -41,7 +41,7 @@ export default function OpenGraphImage() {
             color: '#c2410c',
           }}
         >
-          <span>AnnSeva • Food for Hunger • Garhwa Ranka More</span>
+          <span>Garhwa Ranka More • Food for Hunger • Zero-Waste Food Rescue</span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>

@@ -141,6 +141,39 @@ export default function AdminPanel() {
     }, 4500);
   }, []);
 
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const scrollY = window.scrollY;
+    const html = document.documentElement;
+    const body = document.body;
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    body.style.position = 'fixed';
+    body.style.top = `-${scrollY}px`;
+    body.style.left = '0';
+    body.style.right = '0';
+    body.style.overscrollBehavior = 'none';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileNavOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      html.style.overflow = '';
+      body.style.overflow = '';
+      body.style.position = '';
+      body.style.top = '';
+      body.style.left = '';
+      body.style.right = '';
+      body.style.overscrollBehavior = '';
+      html.style.scrollBehavior = 'auto';
+      window.scrollTo(0, scrollY);
+      html.style.scrollBehavior = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileNavOpen]);
+
   const loadDashboardData = useCallback(async () => {
     setDataLoading(true);
     try {
@@ -345,7 +378,7 @@ export default function AdminPanel() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `feedone-donations-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `social-worker-jankalyan-garhwa-donations-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -526,10 +559,10 @@ export default function AdminPanel() {
             </div>
             <ThemeToggle variant="compact" />
           </div>
-          <h1>FeedOne India Admin</h1>
+          <h1>Social Worker Jankalyan Foundation Garhwa</h1>
           <p className={styles.loginSub}>
-            Sign in to verify surplus food listings, log distribution proofs, and manage
-            volunteers &amp; donors.
+            Admin Portal — sign in to verify surplus food listings, log distribution
+            proofs, and manage volunteers &amp; donors.
           </p>
 
           {loginError && (
@@ -548,7 +581,9 @@ export default function AdminPanel() {
                 required
                 placeholder="anilarangi6@gmail.com"
                 value={loginForm.email}
-                onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })}
+                onChange={(e) =>
+                  setLoginForm((prev) => ({ ...prev, email: e.target.value }))
+                }
               />
             </div>
 
@@ -560,7 +595,9 @@ export default function AdminPanel() {
                 required
                 placeholder="Enter admin passcode"
                 value={loginForm.password}
-                onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
+                onChange={(e) =>
+                  setLoginForm((prev) => ({ ...prev, password: e.target.value }))
+                }
               />
             </div>
 
@@ -617,11 +654,11 @@ export default function AdminPanel() {
           <Menu size={20} />
         </button>
         <div className={styles.mobileTitleWrap}>
-          <strong>FeedOne Admin</strong>
+          <strong>Jankalyan Foundation Garhwa</strong>
           <span>{activeTab.toUpperCase()}</span>
         </div>
         <div className={styles.mobileRightActions}>
-          <ThemeToggle variant="darkHeader" />
+          <ThemeToggle variant="compact" />
           <Link href="/" className={styles.mobileSiteBtn} title="View Public Site">
             <ExternalLink size={17} />
           </Link>
@@ -674,7 +711,7 @@ export default function AdminPanel() {
                 <Heart size={18} fill="var(--primary)" color="var(--primary)" />
               </div>
               <div>
-                <h2>Jankalyan Admin</h2>
+                <h2>Social Worker Jankalyan Foundation Garhwa</h2>
                 <p>{adminEmail}</p>
                 <span className={styles.rolePill}>
                   {adminRole === 'super_admin' ? 'Super Admin' : 'Admin'}
@@ -752,7 +789,7 @@ export default function AdminPanel() {
         <div className={styles.sidebarFooter}>
           <div className={styles.sidebarThemeRow}>
             <span>Theme Mode</span>
-            <ThemeToggle variant="darkHeader" />
+            <ThemeToggle variant="compact" />
           </div>
           <Link href="/" className={styles.viewSiteBtn}>
             <ExternalLink size={15} /> View Public Website

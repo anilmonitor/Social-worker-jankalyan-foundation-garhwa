@@ -22,7 +22,7 @@ export default function Receipt({ donation }: ReceiptProps) {
 
   const shareText = `I just contributed ₹${donation.amount.toLocaleString(
     'en-IN'
-  )} to FeedOne India (AnnSeva) to help serve ~${mealsCount} meals! Join the movement for a hunger-free India.`;
+  )} to Social Worker Jankalyan Foundation Garhwa to help serve ~${mealsCount} meals! Join the movement for a hunger-free India.`;
 
   const handleDownload = () => {
     window.print();
@@ -33,7 +33,7 @@ export default function Receipt({ donation }: ReceiptProps) {
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: 'FeedOne India — Meal Donation Receipt',
+          title: 'Social Worker Jankalyan Foundation Garhwa — Meal Donation Receipt',
           text: shareText,
           url: shareUrl,
         });
@@ -64,8 +64,8 @@ export default function Receipt({ donation }: ReceiptProps) {
               🥘
             </span>
             <div>
-              <h3>Jankalyan Foundation</h3>
-              <p>Garhwa • Food for Hunger (AnnSeva)</p>
+              <h3>Social Worker Jankalyan Foundation Garhwa</h3>
+              <p>Ranka More, Garhwa • Food for Hunger</p>
             </div>
           </div>
           <div className={styles.status}>
@@ -124,7 +124,7 @@ export default function Receipt({ donation }: ReceiptProps) {
         </div>
 
         <div className={styles.footer}>
-          <p>Digital Receipt • FeedOne India (AnnSeva)</p>
+          <p>Digital Receipt • Social Worker Jankalyan Foundation Garhwa</p>
           <p>100% Transparency • 0% Administrative Fees</p>
         </div>
       </div>

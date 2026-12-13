@@ -94,8 +94,9 @@ export default function VolunteersPage() {
             <h1>Application Received!</h1>
             <p>
               Thank you, <strong>{formData.name}</strong>, for stepping forward to serve
-              with AnnSeva in <strong>{formData.city}</strong>. Our local coordinator will
-              review and activate your volunteer profile shortly.
+              with Social Worker Jankalyan Foundation Garhwa in{' '}
+              <strong>{formData.city}</strong>. Our local coordinator will review and
+              activate your volunteer profile shortly.
             </p>
             <div className={styles.successActions}>
               <Link href="/" className="btn-primary">
@@ -133,7 +134,7 @@ export default function VolunteersPage() {
         <div className="container">
           <div className={styles.grid}>
             <div className={styles.infoSide}>
-              <h2>Why Volunteer with FeedOne?</h2>
+              <h2>Why Volunteer With Us?</h2>
               <div className={styles.perks}>
                 <div className={styles.perk}>
                   <div className={styles.perkIconWrap}>

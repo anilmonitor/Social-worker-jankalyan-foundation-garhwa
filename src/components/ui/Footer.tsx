@@ -13,8 +13,8 @@ export default function Footer() {
                 <Heart size={20} fill="var(--primary)" color="var(--primary)" />
               </div>
               <div>
-                <h3>Social Worker Jankalyan Foundation</h3>
-                <span>Garhwa • Food for Hunger • AnnSeva</span>
+                <h3>Social Worker Jankalyan Foundation Garhwa</h3>
+                <span>Ranka More • Food for Hunger</span>
               </div>
             </div>
             <p className={styles.mission}>
