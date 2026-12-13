@@ -51,7 +51,7 @@
   display: flex;
   gap: 1.1rem;
   align-items: flex-start;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.2rem;
@@ -62,8 +62,8 @@
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  background: #ecfdf5;
-  color: var(--accent);
+  background: var(--badge-emerald-bg);
+  color: var(--badge-emerald-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -73,6 +73,7 @@
 .perk h4 {
   margin-bottom: 0.25rem;
   font-size: 1.08rem;
+  color: var(--text-main);
 }
 
 .perk p {
@@ -82,7 +83,7 @@
 }
 
 .formCard {
-  background: white;
+  background: var(--surface);
   padding: 2rem;
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-xl);
@@ -93,6 +94,7 @@
   font-size: 1.55rem;
   text-align: center;
   margin-bottom: 0.25rem;
+  color: var(--text-main);
 }
 
 .formSub {
@@ -106,9 +108,9 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
+  background: var(--badge-red-bg);
+  color: var(--badge-red-text);
+  border: 1px solid var(--badge-red-border);
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md);
   font-size: 0.86rem;
@@ -137,6 +139,7 @@
 .inputGroup label {
   font-size: 0.84rem;
   font-weight: 600;
+  color: var(--text-main);
 }
 
 .inputGroup input,
@@ -146,7 +149,8 @@
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border);
   font-size: 0.95rem;
-  background: white;
+  background: var(--input-bg);
+  color: var(--text-main);
 }
 
 .cityChips {
@@ -167,9 +171,9 @@
 }
 
 .cityChipActive {
-  background: var(--text-main);
-  color: white;
-  border-color: var(--text-main);
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: var(--pill-active-bg);
 }
 
 .successContainer {
@@ -181,7 +185,7 @@
 }
 
 .successCard {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   padding: 2.75rem 2rem;
   border-radius: var(--radius-xl);

@@ -5,17 +5,25 @@
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  background: radial-gradient(circle at top right, #fff7ed 0%, #f8fafc 60%);
+  background: var(--hero-bg);
 }
 
 .loginCard {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   padding: 2.25rem;
   width: 100%;
   max-width: 440px;
   box-shadow: var(--shadow-xl);
+}
+
+.loginTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .loginBadge {
@@ -29,12 +37,12 @@
   border-radius: var(--radius-full);
   font-size: 0.78rem;
   font-weight: 700;
-  margin-bottom: 1rem;
 }
 
 .loginCard h1 {
   font-size: 1.75rem;
   margin-bottom: 0.45rem;
+  color: var(--text-main);
 }
 
 .loginSub {
@@ -47,9 +55,9 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
+  background: var(--badge-red-bg);
+  color: var(--badge-red-text);
+  border: 1px solid var(--badge-red-border);
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md);
   font-size: 0.85rem;
@@ -72,6 +80,7 @@
 .field label {
   font-size: 0.84rem;
   font-weight: 600;
+  color: var(--text-main);
 }
 
 .field input {
@@ -79,23 +88,27 @@
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border);
   font-size: 0.95rem;
+  background: var(--input-bg);
+  color: var(--text-main);
 }
 
 .demoBox {
   margin-top: 1.25rem;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  background: var(--badge-blue-bg);
+  border: 1px solid var(--badge-blue-border);
   border-radius: var(--radius-md);
   padding: 0.9rem;
   font-size: 0.82rem;
-  color: #1e40af;
+  color: var(--badge-blue-text);
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
 }
 
 .demoBox code {
-  background: white;
+  background: var(--surface);
+  color: var(--text-main);
+  border: 1px solid var(--border);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
   font-weight: 700;
@@ -130,7 +143,7 @@
   display: grid;
   grid-template-columns: 270px 1fr;
   min-height: 100vh;
-  background: #f8fafc;
+  background: var(--background);
 }
 
 .mobileHeader {
@@ -148,6 +161,7 @@
 .sidebar {
   background: #0f172a;
   color: white;
+  border-right: 1px solid var(--border);
   padding: 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
@@ -225,13 +239,15 @@
 }
 
 .inviteSuccessBox {
-  background: #ecfdf5;
-  border-color: #a7f3d0;
+  background: var(--badge-emerald-bg);
+  border-color: var(--badge-emerald-border);
+  color: var(--text-main);
 }
 
 .inviteWarnBox {
-  background: #fff7ed;
-  border-color: #fed7aa;
+  background: var(--bg-soft);
+  border-color: var(--border-warm);
+  color: var(--text-main);
 }
 
 .inviteHeader {
@@ -245,12 +261,12 @@
 
 .inviteReason {
   font-size: 0.84rem;
-  color: #9a3412;
+  color: var(--primary-deep);
   margin-bottom: 0.75rem;
 }
 
 .invitePreview {
-  background: white;
+  background: var(--input-bg);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.85rem;
@@ -321,6 +337,17 @@
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.sidebarThemeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.25rem 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
 .viewSiteBtn,
 .logoutBtn {
   display: flex;
@@ -360,15 +387,15 @@
 }
 
 .toastSuccess {
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: #065f46;
+  background: var(--badge-emerald-bg);
+  border: 1px solid var(--badge-emerald-border);
+  color: var(--badge-emerald-text);
 }
 
 .toastError {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #b91c1c;
+  background: var(--badge-red-bg);
+  border: 1px solid var(--badge-red-border);
+  color: var(--badge-red-text);
 }
 
 .tabContent {
@@ -387,6 +414,7 @@
 
 .contentHeader h1 {
   font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--text-main);
 }
 
 .subtext {
@@ -401,7 +429,7 @@
 }
 
 .miniStat {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   padding: 0.75rem 1.15rem;
   border-radius: var(--radius-md);
@@ -429,7 +457,7 @@
 }
 
 .kpiCard {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.35rem;
@@ -457,7 +485,7 @@
 }
 
 .warnText {
-  color: #d97706 !important;
+  color: var(--primary) !important;
 }
 
 .quickActionGrid {
@@ -467,7 +495,8 @@
 }
 
 .quickActionCard {
-  background: white;
+  background: var(--surface);
+  color: var(--text-main);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.35rem;
@@ -486,6 +515,7 @@
 .quickActionCard h4 {
   font-size: 1rem;
   margin-bottom: 0.25rem;
+  color: var(--text-main);
 }
 
 .quickActionCard p {
@@ -495,7 +525,7 @@
 
 /* Forms */
 .cardForm {
-  background: white;
+  background: var(--surface);
   padding: 1.5rem;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
@@ -517,10 +547,12 @@
   align-items: center;
   gap: 0.45rem;
   font-size: 1.1rem;
+  color: var(--text-main);
 }
 
 .cancelEditBtn {
   background: var(--bg-subtle);
+  color: var(--text-main);
   border: 1px solid var(--border);
   padding: 0.4rem 0.85rem;
   border-radius: 8px;
@@ -541,7 +573,8 @@
   border: 1.5px solid var(--border);
   border-radius: 10px;
   font-size: 0.92rem;
-  background: white;
+  background: var(--input-bg);
+  color: var(--text-main);
 }
 
 .proofRow {
@@ -601,7 +634,7 @@
 }
 
 .filterPill {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text-muted);
   padding: 0.48rem 0.9rem;
@@ -611,9 +644,9 @@
 }
 
 .pillActive {
-  background: var(--text-main);
-  color: white;
-  border-color: var(--text-main);
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: var(--pill-active-bg);
 }
 
 .searchBox {
@@ -622,7 +655,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.55rem 0.85rem;
@@ -634,11 +667,13 @@
   outline: none;
   width: 100%;
   font-size: 0.9rem;
+  background: transparent;
+  color: var(--text-main);
 }
 
 /* Tables (Pure CSS Module selectors only!) */
 .tableWrapper {
-  background: white;
+  background: var(--surface);
   border-radius: var(--radius-lg);
   overflow-x: auto;
   box-shadow: var(--shadow-sm);
@@ -652,7 +687,7 @@
 }
 
 .dataTable th {
-  background: #f8fafc;
+  background: var(--bg-subtle);
   text-align: left;
   padding: 0.9rem 1.15rem;
   font-size: 0.78rem;
@@ -668,6 +703,7 @@
   border-bottom: 1px solid var(--border);
   font-size: 0.9rem;
   vertical-align: top;
+  color: var(--text-main);
 }
 
 .dataTable tr:last-child td {
@@ -697,7 +733,7 @@
   align-items: center;
   gap: 0.3rem;
   font-size: 0.8rem;
-  color: #2563eb;
+  color: var(--badge-blue-text);
   font-weight: 600;
 }
 
@@ -711,33 +747,36 @@
 .addressCell {
   font-size: 0.85rem;
   max-width: 230px;
+  color: var(--text-muted);
 }
 
 .subBadge {
   display: inline-block;
   font-size: 0.72rem;
   font-weight: 700;
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
   padding: 0.2rem 0.55rem;
   border-radius: var(--radius-full);
 }
 
 .neg {
-  color: #dc2626;
+  color: var(--badge-red-text);
   font-weight: 700;
   white-space: nowrap;
 }
 
 .pos {
-  color: #059669;
+  color: var(--badge-emerald-text);
   font-weight: 700;
   white-space: nowrap;
 }
 
 .tagSuccess {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--badge-emerald-bg);
+  color: var(--badge-emerald-text);
+  border: 1px solid var(--badge-emerald-border);
   padding: 0.22rem 0.65rem;
   border-radius: 100px;
   font-size: 0.74rem;
@@ -746,8 +785,8 @@
 }
 
 .tagPending {
-  background: #fef9c3;
-  color: #854d0e;
+  background: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
   padding: 0.22rem 0.65rem;
   border-radius: 100px;
   font-size: 0.74rem;
@@ -756,8 +795,9 @@
 }
 
 .tagWarning {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--badge-red-bg);
+  color: var(--badge-red-text);
+  border: 1px solid var(--badge-red-border);
   padding: 0.22rem 0.65rem;
   border-radius: 100px;
   font-size: 0.74rem;
@@ -771,7 +811,8 @@
   border: 1px solid var(--border);
   font-size: 0.82rem;
   font-weight: 600;
-  background: white;
+  background: var(--input-bg);
+  color: var(--text-main);
 }
 
 .actions {
@@ -790,8 +831,9 @@
 }
 
 .secondarySmallBtn {
-  background: #f1f5f9;
+  background: var(--bg-subtle);
   color: var(--text-main);
+  border: 1px solid var(--border);
   padding: 0.4rem 0.78rem;
   border-radius: 8px;
   font-size: 0.78rem;
@@ -799,8 +841,9 @@
 }
 
 .iconBtn {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+  border: 1px solid var(--badge-blue-border);
   padding: 0.42rem;
   border-radius: 8px;
   display: inline-flex;
@@ -809,8 +852,9 @@
 }
 
 .deleteBtn {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--badge-red-bg);
+  color: var(--badge-red-text);
+  border: 1px solid var(--badge-red-border);
   padding: 0.42rem;
   border-radius: 8px;
   display: inline-flex;
@@ -832,7 +876,8 @@
 }
 
 .modalCard {
-  background: white;
+  background: var(--surface);
+  border: 1px solid var(--border);
   max-width: 400px;
   width: 100%;
   border-radius: var(--radius-xl);
@@ -843,6 +888,7 @@
 .modalCard h3 {
   font-size: 1.2rem;
   margin-bottom: 0.45rem;
+  color: var(--text-main);
 }
 
 .modalCard p {
@@ -888,7 +934,14 @@
     background: #0f172a;
     color: white;
     padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: var(--shadow-md);
+  }
+
+  .mobileRightActions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
   }
 
   .mobileQuickBar {
@@ -896,7 +949,7 @@
     gap: 0.45rem;
     overflow-x: auto;
     padding: 0.65rem 1rem;
-    background: white;
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 62px;
@@ -913,7 +966,7 @@
     padding: 0.42rem 0.85rem;
     border-radius: var(--radius-full);
     border: 1px solid var(--border);
-    background: #f8fafc;
+    background: var(--bg-subtle);
     color: var(--text-muted);
     font-size: 0.82rem;
     font-weight: 700;
@@ -1015,7 +1068,7 @@
 
   .dataTable tr {
     display: block;
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 0.85rem 1rem;
@@ -1028,7 +1081,7 @@
     align-items: flex-start;
     gap: 0.75rem;
     padding: 0.48rem 0;
-    border-bottom: 1px dashed #e2e8f0;
+    border-bottom: 1px dashed var(--border);
     text-align: right;
     font-size: 0.88rem;
   }

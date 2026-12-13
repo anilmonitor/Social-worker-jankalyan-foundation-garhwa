@@ -1,5 +1,5 @@
 .formCard {
-  background: white;
+  background: var(--surface);
   padding: 2rem;
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-xl);
@@ -18,8 +18,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--badge-emerald-bg);
+  color: var(--badge-emerald-text);
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-full);
   font-size: 0.78rem;
@@ -101,8 +101,8 @@
 
 .presetActive {
   border-color: var(--primary);
-  background: #fff7ed;
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14);
+  background: var(--bg-soft);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
 }
 
 .presetActive strong {
@@ -136,8 +136,8 @@
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border);
   font-size: 0.96rem;
-  background: white;
-  transition: all 0.2s ease;
+  background: var(--input-bg);
+  color: var(--text-main);
 }
 
 .inputGroup input:focus {
@@ -147,7 +147,7 @@
 }
 
 .inputGroup input:disabled {
-  background: #f1f5f9;
+  background: var(--input-disabled-bg);
   color: var(--text-soft);
 }
 
@@ -186,9 +186,9 @@
 }
 
 .cityChipActive {
-  background: var(--text-main);
-  color: white;
-  border-color: var(--text-main);
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: var(--pill-active-bg);
 }
 
 .methodRow {
@@ -205,7 +205,7 @@
   padding: 0.68rem 0.5rem;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border);
-  background: white;
+  background: var(--surface);
   color: var(--text-muted);
   font-size: 0.84rem;
   font-weight: 600;
@@ -213,7 +213,7 @@
 
 .methodActive {
   border-color: var(--primary);
-  background: #fff7ed;
+  background: var(--bg-soft);
   color: var(--primary-deep);
 }
 

@@ -32,7 +32,7 @@
 }
 
 .mapCard {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
@@ -49,7 +49,8 @@
   max-width: 420px;
   aspect-ratio: 400 / 460;
   margin: 0 auto;
-  background: radial-gradient(circle at center, #fff7ed 0%, #ffffff 75%);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
 }
 
@@ -65,7 +66,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   padding: 0.25rem 0.55rem 0.25rem 0.28rem;
   border-radius: var(--radius-full);
@@ -88,9 +89,9 @@
 }
 
 .pinSelected {
-  background: var(--text-main);
-  color: white;
-  border-color: var(--text-main);
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: var(--pill-active-bg);
   z-index: 4;
   transform: translate(-50%, -50%) scale(1.08);
 }
@@ -169,7 +170,7 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: #ffedd5;
+  background: var(--bg-soft);
   color: var(--primary-hover);
   display: flex;
   align-items: center;
@@ -184,7 +185,7 @@
 }
 
 .metricBox {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 0.9rem;

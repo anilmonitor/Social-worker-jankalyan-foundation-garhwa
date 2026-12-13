@@ -48,7 +48,7 @@
 }
 
 .guideCard {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   padding: 1.75rem;
@@ -94,7 +94,7 @@
 }
 
 .assuranceItem {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 1.1rem;

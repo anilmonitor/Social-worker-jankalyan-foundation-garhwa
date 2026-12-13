@@ -41,7 +41,7 @@
   display: flex;
   gap: 1.1rem;
   align-items: flex-start;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   padding: 1.15rem;
   border-radius: var(--radius-md);

@@ -2,7 +2,7 @@
   max-width: 680px;
   margin: 0 auto;
   padding: 2rem;
-  background: white;
+  background: var(--surface);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-xl);
   border: 1px solid var(--border);
@@ -72,8 +72,8 @@
   border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
   font-size: 0.96rem;
-  background: white;
-  transition: all 0.2s ease;
+  background: var(--input-bg);
+  color: var(--text-main);
 }
 
 .inputGroup input:focus,
@@ -100,15 +100,15 @@
 }
 
 .vegSelected {
-  background: #ecfdf5;
-  border-color: #10b981;
-  color: #047857;
+  background: var(--badge-emerald-bg);
+  border-color: var(--badge-emerald-border);
+  color: var(--badge-emerald-text);
 }
 
 .nonVegSelected {
-  background: #fef2f2;
-  border-color: #ef4444;
-  color: #b91c1c;
+  background: var(--badge-red-bg);
+  border-color: var(--badge-red-border);
+  color: var(--badge-red-text);
 }
 
 .gpsBtn {
@@ -143,10 +143,10 @@
   align-items: flex-start;
   gap: 0.7rem;
   padding: 0.95rem 1rem;
-  background: #eff6ff;
+  background: var(--badge-blue-bg);
   border-radius: var(--radius-md);
-  border: 1px solid #bfdbfe;
-  color: #1e40af;
+  border: 1px solid var(--badge-blue-border);
+  color: var(--badge-blue-text);
   font-size: 0.85rem;
   line-height: 1.5;
 }

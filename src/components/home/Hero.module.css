@@ -2,7 +2,7 @@
   position: relative;
   padding: 7.5rem 0 4.5rem;
   overflow: hidden;
-  background: radial-gradient(circle at top right, #fff1e6 0%, var(--background) 55%);
+  background: var(--hero-bg);
 }
 
 .bgGlowTop {
@@ -83,7 +83,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--quote-bg);
   border-radius: 0 12px 12px 0;
 }
 
@@ -151,7 +151,7 @@
 
 /* Right Showcase Card */
 .showcaseCard {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-xl);
   padding: 2rem;
@@ -173,8 +173,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--badge-emerald-bg);
+  color: var(--badge-emerald-text);
   padding: 0.3rem 0.75rem;
   border-radius: var(--radius-full);
   font-size: 0.78rem;
@@ -244,8 +244,8 @@
 
 .presetActive {
   border-color: var(--primary);
-  background: #fff7ed;
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14);
+  background: var(--bg-soft);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
 }
 
 .presetActive strong {

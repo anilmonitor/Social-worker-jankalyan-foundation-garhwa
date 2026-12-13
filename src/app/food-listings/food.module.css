@@ -73,9 +73,9 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: #065f46;
+  background: var(--badge-emerald-bg);
+  border: 1px solid var(--badge-emerald-border);
+  color: var(--badge-emerald-text);
   padding: 0.9rem 1.15rem;
   border-radius: var(--radius-md);
   font-weight: 600;
@@ -84,7 +84,7 @@
 }
 
 .filterBar {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.1rem;
@@ -143,8 +143,9 @@
 }
 
 .pillActive {
-  background: white;
+  background: var(--surface-elevated);
   color: var(--primary-deep);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
 }
 
@@ -155,7 +156,7 @@
 }
 
 .card {
-  background: white;
+  background: var(--surface);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   overflow: hidden;
@@ -190,15 +191,15 @@
 }
 
 .vegBadge {
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #a7f3d0;
+  background: var(--badge-emerald-bg);
+  color: var(--badge-emerald-text);
+  border: 1px solid var(--badge-emerald-border);
 }
 
 .nonVegBadge {
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
+  background: var(--badge-red-bg);
+  color: var(--badge-red-text);
+  border: 1px solid var(--badge-red-border);
 }
 
 .typeDot {
@@ -216,13 +217,15 @@
 }
 
 .statusAvailable {
-  background: #fff7ed;
+  background: var(--bg-soft);
   color: var(--primary-deep);
+  border: 1px solid var(--border-warm);
 }
 
 .statusClaimed {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+  border: 1px solid var(--badge-blue-border);
 }
 
 .cardInfo {
@@ -302,9 +305,9 @@
 }
 
 .mapBtn {
-  background: #eff6ff;
-  color: #1d4ed8;
-  border: 1px solid #bfdbfe;
+  background: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+  border: 1px solid var(--badge-blue-border);
 }
 
 .claimBtn {
@@ -318,7 +321,7 @@
 .empty {
   text-align: center;
   padding: 4rem 1.5rem;
-  background: white;
+  background: var(--surface);
   border: 1px dashed var(--border);
   border-radius: var(--radius-lg);
 }
@@ -353,7 +356,8 @@
 }
 
 .modalCard {
-  background: white;
+  background: var(--surface);
+  border: 1px solid var(--border);
   width: 100%;
   max-width: 440px;
   border-radius: var(--radius-xl);
@@ -383,15 +387,17 @@
   height: 34px;
   border-radius: 8px;
   background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .modalError {
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
+  background: var(--badge-red-bg);
+  color: var(--badge-red-text);
+  border: 1px solid var(--badge-red-border);
   padding: 0.65rem 0.9rem;
   border-radius: 10px;
   font-size: 0.84rem;
@@ -414,6 +420,7 @@
 .modalField label {
   font-size: 0.84rem;
   font-weight: 600;
+  color: var(--text-main);
 }
 
 .modalField input {
@@ -421,6 +428,8 @@
   border: 1.5px solid var(--border);
   border-radius: 10px;
   font-size: 0.95rem;
+  background: var(--input-bg);
+  color: var(--text-main);
 }
 
 .modalActions {

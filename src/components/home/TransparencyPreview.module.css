@@ -1,6 +1,6 @@
 .section {
   padding: 5.5rem 0;
-  background: #ffffff;
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -14,7 +14,7 @@
 .badge {
   display: inline-block;
   padding: 0.42rem 0.95rem;
-  background: #fff7ed;
+  background: var(--bg-soft);
   color: var(--primary-deep);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-full);
@@ -98,7 +98,7 @@
 
 .progressTrack {
   height: 10px;
-  background: #e2e8f0;
+  background: var(--border);
   border-radius: var(--radius-full);
   overflow: hidden;
 }

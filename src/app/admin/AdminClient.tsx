@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import axios from 'axios';
 import styles from './admin.module.css';
+import ThemeToggle from '@/components/ui/ThemeToggle';
 import type {
   AdminRole,
   AdminUserRecord,
@@ -519,8 +520,11 @@ export default function AdminPanel() {
     return (
       <div className={styles.loginShell}>
         <div className={styles.loginCard}>
-          <div className={styles.loginBadge}>
-            <Lock size={16} /> Secure Admin Portal
+          <div className={styles.loginTopRow}>
+            <div className={styles.loginBadge}>
+              <Lock size={16} /> Secure Admin Portal
+            </div>
+            <ThemeToggle variant="compact" />
           </div>
           <h1>FeedOne India Admin</h1>
           <p className={styles.loginSub}>
@@ -616,9 +620,12 @@ export default function AdminPanel() {
           <strong>FeedOne Admin</strong>
           <span>{activeTab.toUpperCase()}</span>
         </div>
-        <Link href="/" className={styles.mobileSiteBtn} title="View Public Site">
-          <ExternalLink size={17} />
-        </Link>
+        <div className={styles.mobileRightActions}>
+          <ThemeToggle variant="darkHeader" />
+          <Link href="/" className={styles.mobileSiteBtn} title="View Public Site">
+            <ExternalLink size={17} />
+          </Link>
+        </div>
       </header>
 
       {/* Mobile Quick Tabs Bar */}
@@ -743,6 +750,10 @@ export default function AdminPanel() {
         </div>
 
         <div className={styles.sidebarFooter}>
+          <div className={styles.sidebarThemeRow}>
+            <span>Theme Mode</span>
+            <ThemeToggle variant="darkHeader" />
+          </div>
           <Link href="/" className={styles.viewSiteBtn}>
             <ExternalLink size={15} /> View Public Website
           </Link>

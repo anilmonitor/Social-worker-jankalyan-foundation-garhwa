@@ -12,16 +12,38 @@
   --accent: #059669;
   --accent-light: #10b981;
 
-  /* Surfaces & Ink */
+  /* Surfaces & Ink (Light) */
   --background: #fffcf7;
   --surface: #ffffff;
+  --surface-elevated: #ffffff;
   --bg-soft: #fff7ed;
   --bg-subtle: #f8fafc;
+  --input-bg: #ffffff;
+  --input-disabled-bg: #f1f5f9;
   --text-main: #0f172a;
   --text-muted: #475569;
   --text-soft: #64748b;
   --border: #e2e8f0;
   --border-warm: #fed7aa;
+  --nav-bg: rgba(255, 252, 247, 0.85);
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.95);
+  --hero-bg: radial-gradient(circle at top right, #fff1e6 0%, #fffcf7 55%);
+  --quote-bg: rgba(255, 255, 255, 0.7);
+  --pill-active-bg: #0f172a;
+  --pill-active-text: #ffffff;
+
+  /* Semantic Badges */
+  --badge-emerald-bg: #ecfdf5;
+  --badge-emerald-text: #047857;
+  --badge-emerald-border: #a7f3d0;
+  --badge-blue-bg: #eff6ff;
+  --badge-blue-text: #1d4ed8;
+  --badge-blue-border: #bfdbfe;
+  --badge-red-bg: #fef2f2;
+  --badge-red-text: #b91c1c;
+  --badge-red-border: #fecaca;
+  --badge-amber-bg: #fef9c3;
+  --badge-amber-text: #854d0e;
 
   /* Gradients */
   --grad-warm: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
@@ -42,6 +64,49 @@
   --radius-lg: 20px;
   --radius-xl: 28px;
   --radius-full: 9999px;
+}
+
+:root[data-theme='dark'] {
+  --primary: #fb923c;
+  --primary-hover: #f97316;
+  --primary-deep: #fdba74;
+
+  --background: #0b1120;
+  --surface: #111827;
+  --surface-elevated: #1e293b;
+  --bg-soft: rgba(249, 115, 22, 0.14);
+  --bg-subtle: #1e293b;
+  --input-bg: #0f172a;
+  --input-disabled-bg: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-soft: #94a3b8;
+  --border: #2b394f;
+  --border-warm: rgba(251, 146, 60, 0.35);
+  --nav-bg: rgba(11, 17, 32, 0.86);
+  --nav-bg-scrolled: rgba(15, 23, 42, 0.96);
+  --hero-bg: radial-gradient(circle at top right, rgba(234, 88, 12, 0.2) 0%, #0b1120 55%);
+  --quote-bg: rgba(30, 41, 59, 0.72);
+  --pill-active-bg: #f97316;
+  --pill-active-text: #ffffff;
+
+  --badge-emerald-bg: rgba(16, 185, 129, 0.16);
+  --badge-emerald-text: #34d399;
+  --badge-emerald-border: rgba(16, 185, 129, 0.35);
+  --badge-blue-bg: rgba(59, 130, 246, 0.18);
+  --badge-blue-text: #93c5fd;
+  --badge-blue-border: rgba(59, 130, 246, 0.35);
+  --badge-red-bg: rgba(239, 68, 68, 0.18);
+  --badge-red-text: #fca5a5;
+  --badge-red-border: rgba(239, 68, 68, 0.35);
+  --badge-amber-bg: rgba(245, 158, 11, 0.18);
+  --badge-amber-text: #fde047;
+
+  --grad-soft: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(249, 115, 22, 0.22) 100%);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 16px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 32px -8px rgba(0, 0, 0, 0.55);
+  --shadow-xl: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
 }
 
 *,
@@ -91,13 +156,14 @@ input,
 select,
 textarea {
   font-family: inherit;
+  color: inherit;
 }
 
 button {
   cursor: pointer;
   border: none;
   outline: none;
-  transition: all 0.2s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
 button:focus-visible,
@@ -170,7 +236,6 @@ img {
   font-weight: 600;
   font-size: 0.95rem;
   box-shadow: var(--shadow-warm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -188,7 +253,7 @@ img {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--text-main);
   padding: 0.8rem 1.5rem;
   border-radius: var(--radius-md);
@@ -196,7 +261,6 @@ img {
   font-size: 0.95rem;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease;
 }
 
 .btn-secondary:hover {

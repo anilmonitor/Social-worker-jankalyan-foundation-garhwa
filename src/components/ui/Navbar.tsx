@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import styles from './Navbar.module.css';
 import { Heart, Menu, ShieldCheck, UtensilsCrossed, X } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
 const NAV_ITEMS = [
   { href: '/transparency', label: 'Transparency' },
@@ -70,6 +71,7 @@ export default function Navbar() {
           </nav>
 
           <div className={styles.desktopActions}>
+            <ThemeToggle />
             <Link href="/admin" className={styles.adminLink} title="Admin Dashboard">
               <ShieldCheck size={16} />
               <span>Admin</span>
@@ -81,6 +83,7 @@ export default function Navbar() {
           </div>
 
           <div className={styles.mobileControls}>
+            <ThemeToggle variant="compact" />
             <Link href="/donate" className={styles.mobileQuickDonate}>
               Donate
             </Link>

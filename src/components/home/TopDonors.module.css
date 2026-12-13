@@ -30,7 +30,7 @@
 }
 
 .card {
-  background: white;
+  background: var(--surface);
   padding: 1.4rem;
   border-radius: var(--radius-lg);
   display: flex;
@@ -123,8 +123,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--badge-emerald-bg);
+  color: var(--badge-emerald-text);
   font-size: 0.74rem;
   font-weight: 700;
   padding: 0.2rem 0.55rem;
