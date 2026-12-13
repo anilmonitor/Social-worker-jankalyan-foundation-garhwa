@@ -84,6 +84,19 @@ export interface VolunteerRecord {
   createdAt: string;
 }
 
+export type AdminRole = 'super_admin' | 'admin';
+
+export interface AdminUserRecord {
+  _id: string;
+  name: string;
+  email: string;
+  role: AdminRole;
+  isActive: boolean;
+  addedBy?: string;
+  lastNotifiedAt?: string;
+  createdAt: string;
+}
+
 export interface CityImpactRecord {
   city: string;
   mealsServed: number;

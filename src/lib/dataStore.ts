@@ -3,11 +3,15 @@ import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import dbConnect, { isMongoConfigured } from '@/lib/db';
+import { getAdminConfig, hashPassword, verifyPassword } from '@/lib/auth';
+import AdminUser from '@/models/AdminUser';
 import Donation from '@/models/Donation';
 import Expense from '@/models/Expense';
 import FoodListing from '@/models/FoodListing';
 import Volunteer from '@/models/Volunteer';
 import type {
+  AdminRole,
+  AdminUserRecord,
   CityImpactRecord,
   DonationRecord,
   ExpenseCategory,
@@ -23,11 +27,16 @@ import type {
   VolunteerStatus,
 } from '@/types';
 
+interface StoredLocalAdmin extends AdminUserRecord {
+  passwordHash: string;
+}
+
 interface LocalDatabase {
   donations: DonationRecord[];
   expenses: ExpenseRecord[];
   foodListings: FoodListingRecord[];
   volunteers: VolunteerRecord[];
+  admins?: StoredLocalAdmin[];
 }
 
 const DATA_DIR =
@@ -38,6 +47,7 @@ const DATA_FILE = path.join(DATA_DIR, 'annseva-db.json');
 
 const globalForStore = globalThis as typeof globalThis & {
   annsevaMemoryStore?: LocalDatabase;
+  mongoSeedPromise?: Promise<void>;
 };
 
 function makeId(): string {
@@ -385,11 +395,28 @@ function buildInitialSeed(): LocalDatabase {
     },
   ];
 
-  return { donations, expenses, foodListings, volunteers };
+  const { email: superEmail, password: superPassword } = getAdminConfig();
+  const admins: StoredLocalAdmin[] = [
+    {
+      _id: makeId(),
+      name: 'Super Admin',
+      email: superEmail,
+      passwordHash: hashPassword(superPassword),
+      role: 'super_admin',
+      isActive: true,
+      addedBy: 'system-seed',
+      createdAt: new Date(now - 30 * day).toISOString(),
+    },
+  ];
+
+  return { donations, expenses, foodListings, volunteers, admins };
 }
 
 function readLocalDb(): LocalDatabase {
   if (globalForStore.annsevaMemoryStore) {
+    if (!globalForStore.annsevaMemoryStore.admins) {
+      globalForStore.annsevaMemoryStore.admins = buildInitialSeed().admins;
+    }
     return globalForStore.annsevaMemoryStore;
   }
 
@@ -397,6 +424,10 @@ function readLocalDb(): LocalDatabase {
     if (fs.existsSync(DATA_FILE)) {
       const raw = fs.readFileSync(DATA_FILE, 'utf8');
       const parsed = JSON.parse(raw) as LocalDatabase;
+      if (!parsed.admins || parsed.admins.length === 0) {
+        parsed.admins = buildInitialSeed().admins;
+        writeLocalDb(parsed);
+      }
       globalForStore.annsevaMemoryStore = parsed;
       return parsed;
     }
@@ -407,6 +438,81 @@ function readLocalDb(): LocalDatabase {
   const seeded = buildInitialSeed();
   writeLocalDb(seeded);
   return seeded;
+}
+
+async function ensureMongoSeeded(): Promise<void> {
+  if (!isMongoConfigured()) return;
+  if (!globalForStore.mongoSeedPromise) {
+    globalForStore.mongoSeedPromise = (async () => {
+      await dbConnect();
+      const { email: superEmail, password: superPassword } = getAdminConfig();
+      const existingSuper = await AdminUser.findOne({ email: superEmail });
+      if (!existingSuper) {
+        await AdminUser.create({
+          name: 'Super Admin',
+          email: superEmail,
+          passwordHash: hashPassword(superPassword),
+          role: 'super_admin',
+          isActive: true,
+          addedBy: 'system-seed',
+        });
+      } else if (existingSuper.role !== 'super_admin' || !existingSuper.isActive) {
+        existingSuper.role = 'super_admin';
+        existingSuper.isActive = true;
+        await existingSuper.save();
+      }
+
+      const [donCount, expCount, foodCount, volCount] = await Promise.all([
+        Donation.countDocuments(),
+        Expense.countDocuments(),
+        FoodListing.countDocuments(),
+        Volunteer.countDocuments(),
+      ]);
+
+      if (donCount === 0 && expCount === 0 && foodCount === 0 && volCount === 0) {
+        const seed = buildInitialSeed();
+        await Promise.all([
+          Donation.insertMany(
+            seed.donations.map(({ _id: _omit, ...rest }) => {
+              void _omit;
+              return { ...rest, createdAt: new Date(rest.createdAt) };
+            })
+          ),
+          Expense.insertMany(
+            seed.expenses.map(({ _id: _omit, ...rest }) => {
+              void _omit;
+              return {
+                ...rest,
+                date: new Date(rest.date),
+                createdAt: new Date(rest.createdAt),
+              };
+            })
+          ),
+          FoodListing.insertMany(
+            seed.foodListings.map(({ _id: _omit, ...rest }) => {
+              void _omit;
+              return {
+                ...rest,
+                pickupStartTime: new Date(rest.pickupStartTime),
+                pickupEndTime: new Date(rest.pickupEndTime),
+                createdAt: new Date(rest.createdAt),
+              };
+            })
+          ),
+          Volunteer.insertMany(
+            seed.volunteers.map(({ _id: _omit, ...rest }) => {
+              void _omit;
+              return { ...rest, createdAt: new Date(rest.createdAt) };
+            })
+          ),
+        ]);
+      }
+    })().catch((err) => {
+      globalForStore.mongoSeedPromise = undefined;
+      throw err;
+    });
+  }
+  await globalForStore.mongoSeedPromise;
 }
 
 function writeLocalDb(db: LocalDatabase): void {
@@ -431,7 +537,8 @@ export async function getStorageMode(): Promise<'mongodb' | 'local'> {
   try {
     await dbConnect();
     return 'mongodb';
-  } catch {
+  } catch (err) {
+    console.error('MongoDB connection check failed:', err);
     return 'local';
   }
 }
@@ -1205,8 +1312,255 @@ function normalizeCityName(raw: string): string {
   return raw.trim();
 }
 
+export async function seedDatabaseExplicitly(): Promise<{
+  storageMode: 'mongodb' | 'local';
+  superAdminEmail: string;
+}> {
+  const { email } = getAdminConfig();
+  if (isMongoConfigured()) {
+    globalForStore.mongoSeedPromise = undefined;
+    await ensureMongoSeeded();
+    return { storageMode: 'mongodb', superAdminEmail: email };
+  }
+  readLocalDb();
+  return { storageMode: 'local', superAdminEmail: email };
+}
+
+export async function authenticateAdmin(
+  emailInput: string,
+  passwordInput: string
+): Promise<{ authenticated: boolean; email?: string; role?: AdminRole; name?: string }> {
+  const email = emailInput.trim().toLowerCase();
+  const { email: superEmail, password: superPassword } = getAdminConfig();
+
+  if (isMongoConfigured()) {
+    await ensureMongoSeeded();
+    const user = await AdminUser.findOne({ email });
+    if (!user || !user.isActive) {
+      return { authenticated: false };
+    }
+
+    const matchesStored = verifyPassword(passwordInput, user.passwordHash);
+    const matchesEnvSuper =
+      email === superEmail && passwordInput === superPassword;
+
+    if (!matchesStored && matchesEnvSuper) {
+      user.passwordHash = hashPassword(superPassword);
+      await user.save();
+    }
+
+    if (!matchesStored && !matchesEnvSuper) {
+      return { authenticated: false };
+    }
+
+    return {
+      authenticated: true,
+      email: user.email,
+      role: user.role as AdminRole,
+      name: user.name,
+    };
+  }
+
+  const db = readLocalDb();
+  const admins = db.admins || [];
+  const idx = admins.findIndex((a) => a.email.toLowerCase() === email);
+  if (idx === -1 || !admins[idx].isActive) {
+    return { authenticated: false };
+  }
+
+  const matchesStored = verifyPassword(passwordInput, admins[idx].passwordHash);
+  const matchesEnvSuper = email === superEmail && passwordInput === superPassword;
+
+  if (!matchesStored && matchesEnvSuper) {
+    admins[idx].passwordHash = hashPassword(superPassword);
+    writeLocalDb(db);
+  }
+
+  if (!matchesStored && !matchesEnvSuper) {
+    return { authenticated: false };
+  }
+
+  return {
+    authenticated: true,
+    email: admins[idx].email,
+    role: admins[idx].role,
+    name: admins[idx].name,
+  };
+}
+
+export async function listAdminUsers(): Promise<AdminUserRecord[]> {
+  if (isMongoConfigured()) {
+    await ensureMongoSeeded();
+    const docs = await AdminUser.find().sort({ role: -1, createdAt: 1 }).lean();
+    return docs.map((u) => ({
+      _id: String(u._id),
+      name: u.name,
+      email: u.email,
+      role: (u.role as AdminRole) || 'admin',
+      isActive: Boolean(u.isActive),
+      addedBy: u.addedBy,
+      lastNotifiedAt: u.lastNotifiedAt ? toIso(u.lastNotifiedAt) : undefined,
+      createdAt: toIso(u.createdAt),
+    }));
+  }
+
+  const db = readLocalDb();
+  return (db.admins || []).map((a) => ({
+    _id: a._id,
+    name: a.name,
+    email: a.email,
+    role: a.role,
+    isActive: a.isActive,
+    addedBy: a.addedBy,
+    lastNotifiedAt: a.lastNotifiedAt,
+    createdAt: a.createdAt,
+  }));
+}
+
+export async function createAdminUser(input: {
+  name: string;
+  email: string;
+  password: string;
+  role: AdminRole;
+  addedBy: string;
+}): Promise<{ admin?: AdminUserRecord; duplicate?: boolean }> {
+  const email = input.email.trim().toLowerCase();
+  const passwordHash = hashPassword(input.password);
+
+  if (isMongoConfigured()) {
+    await ensureMongoSeeded();
+    const existing = await AdminUser.findOne({ email }).lean();
+    if (existing) return { duplicate: true };
+    const created = await AdminUser.create({
+      name: input.name.trim(),
+      email,
+      passwordHash,
+      role: input.role,
+      isActive: true,
+      addedBy: input.addedBy,
+    });
+    return {
+      admin: {
+        _id: String(created._id),
+        name: created.name,
+        email: created.email,
+        role: created.role as AdminRole,
+        isActive: Boolean(created.isActive),
+        addedBy: created.addedBy,
+        createdAt: toIso(created.createdAt),
+      },
+    };
+  }
+
+  const db = readLocalDb();
+  const admins = db.admins || [];
+  if (admins.some((a) => a.email.toLowerCase() === email)) {
+    return { duplicate: true };
+  }
+
+  const created: StoredLocalAdmin = {
+    _id: makeId(),
+    name: input.name.trim(),
+    email,
+    passwordHash,
+    role: input.role,
+    isActive: true,
+    addedBy: input.addedBy,
+    createdAt: new Date().toISOString(),
+  };
+  admins.push(created);
+  db.admins = admins;
+  writeLocalDb(db);
+
+  return {
+    admin: {
+      _id: created._id,
+      name: created.name,
+      email: created.email,
+      role: created.role,
+      isActive: created.isActive,
+      addedBy: created.addedBy,
+      createdAt: created.createdAt,
+    },
+  };
+}
+
+export async function updateAdminUser(
+  id: string,
+  updates: Partial<{
+    isActive: boolean;
+    role: AdminRole;
+    password: string;
+    lastNotifiedAt: Date;
+  }>
+): Promise<AdminUserRecord | null> {
+  const payload: Record<string, unknown> = {};
+  if (typeof updates.isActive === 'boolean') payload.isActive = updates.isActive;
+  if (updates.role) payload.role = updates.role;
+  if (updates.password) payload.passwordHash = hashPassword(updates.password);
+  if (updates.lastNotifiedAt) payload.lastNotifiedAt = updates.lastNotifiedAt;
+
+  if (isMongoConfigured()) {
+    await ensureMongoSeeded();
+    const updated = await AdminUser.findByIdAndUpdate(id, payload, { new: true }).lean();
+    if (!updated) return null;
+    return {
+      _id: String(updated._id),
+      name: updated.name,
+      email: updated.email,
+      role: (updated.role as AdminRole) || 'admin',
+      isActive: Boolean(updated.isActive),
+      addedBy: updated.addedBy,
+      lastNotifiedAt: updated.lastNotifiedAt ? toIso(updated.lastNotifiedAt) : undefined,
+      createdAt: toIso(updated.createdAt),
+    };
+  }
+
+  const db = readLocalDb();
+  const admins = db.admins || [];
+  const idx = admins.findIndex((a) => a._id === id);
+  if (idx === -1) return null;
+  if (typeof updates.isActive === 'boolean') admins[idx].isActive = updates.isActive;
+  if (updates.role) admins[idx].role = updates.role;
+  if (updates.password) admins[idx].passwordHash = hashPassword(updates.password);
+  if (updates.lastNotifiedAt) {
+    admins[idx].lastNotifiedAt = updates.lastNotifiedAt.toISOString();
+  }
+  db.admins = admins;
+  writeLocalDb(db);
+
+  const a = admins[idx];
+  return {
+    _id: a._id,
+    name: a.name,
+    email: a.email,
+    role: a.role,
+    isActive: a.isActive,
+    addedBy: a.addedBy,
+    lastNotifiedAt: a.lastNotifiedAt,
+    createdAt: a.createdAt,
+  };
+}
+
+export async function removeAdminUser(id: string): Promise<boolean> {
+  if (isMongoConfigured()) {
+    await ensureMongoSeeded();
+    const res = await AdminUser.findByIdAndDelete(id);
+    return Boolean(res);
+  }
+  const db = readLocalDb();
+  const admins = db.admins || [];
+  const before = admins.length;
+  db.admins = admins.filter((a) => a._id !== id);
+  writeLocalDb(db);
+  return db.admins.length < before;
+}
+
 export async function getStats(): Promise<StatsRecord> {
   const storageMode = await getStorageMode();
+  if (storageMode === 'mongodb') {
+    await ensureMongoSeeded();
+  }
   const [{ donations }, expenses, foodListings, volunteers] = await Promise.all([
     listDonations({ limit: 500 }),
     listExpenses(),

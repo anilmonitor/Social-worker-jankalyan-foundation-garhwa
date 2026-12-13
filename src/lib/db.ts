@@ -1,4 +1,17 @@
+import dns from 'dns';
 import mongoose from 'mongoose';
+
+function applyLocalDnsFallback() {
+  if (process.env.VERCEL !== '1') {
+    try {
+      dns.setServers(['8.8.8.8', '1.1.1.1']);
+    } catch {
+      // Ignore if environment disallows custom DNS servers
+    }
+  }
+}
+
+applyLocalDnsFallback();
 
 interface MongooseCache {
   conn: typeof mongoose | null;
@@ -36,10 +49,13 @@ async function dbConnect(): Promise<typeof mongoose> {
   }
 
   if (!cached.promise) {
+    applyLocalDnsFallback();
+    const dbName = process.env.MONGODB_DB?.trim() || 'annseva';
     cached.promise = mongoose.connect(uri, {
+      dbName,
       bufferCommands: false,
       maxPoolSize: 10,
-      serverSelectionTimeoutMS: 5000,
+      serverSelectionTimeoutMS: 10000,
       socketTimeoutMS: 45000,
     });
   }

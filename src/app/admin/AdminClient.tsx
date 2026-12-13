@@ -4,6 +4,8 @@ import Link from 'next/link';
 import axios from 'axios';
 import styles from './admin.module.css';
 import type {
+  AdminRole,
+  AdminUserRecord,
   DonationRecord,
   ExpenseCategory,
   ExpenseRecord,
@@ -18,6 +20,7 @@ import {
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
+  Copy,
   Database,
   Download,
   Edit3,
@@ -25,21 +28,24 @@ import {
   Heart,
   ImagePlus,
   IndianRupee,
+  KeyRound,
   LayoutDashboard,
   Lock,
   LogOut,
+  Mail,
   Menu,
   Phone,
   Plus,
   Search,
   ShieldCheck,
   Trash2,
+  UserPlus,
   Users,
   Utensils,
   X,
 } from 'lucide-react';
 
-type AdminTab = 'overview' | 'expenses' | 'donations' | 'food' | 'volunteers';
+type AdminTab = 'overview' | 'expenses' | 'donations' | 'food' | 'volunteers' | 'admins';
 
 interface DemoHint {
   email: string;
@@ -64,6 +70,7 @@ export default function AdminPanel() {
   const [authChecked, setAuthChecked] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
   const [adminEmail, setAdminEmail] = useState('');
+  const [adminRole, setAdminRole] = useState<AdminRole>('admin');
   const [demoHint, setDemoHint] = useState<DemoHint | null>(null);
 
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
@@ -78,7 +85,22 @@ export default function AdminPanel() {
   const [donations, setDonations] = useState<DonationRecord[]>([]);
   const [foodListings, setFoodListings] = useState<FoodListingRecord[]>([]);
   const [volunteers, setVolunteers] = useState<VolunteerRecord[]>([]);
+  const [adminUsers, setAdminUsers] = useState<AdminUserRecord[]>([]);
   const [dataLoading, setDataLoading] = useState(false);
+
+  const [newAdminForm, setNewAdminForm] = useState({
+    name: '',
+    email: '',
+    password: '',
+    role: 'admin' as AdminRole,
+  });
+  const [adminInviteBanner, setAdminInviteBanner] = useState<{
+    email: string;
+    sent: boolean;
+    reason?: string;
+    previewText: string;
+  } | null>(null);
+  const [creatingAdmin, setCreatingAdmin] = useState(false);
 
   const [toast, setToast] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null
@@ -123,18 +145,20 @@ export default function AdminPanel() {
   const loadDashboardData = useCallback(async () => {
     setDataLoading(true);
     try {
-      const [stRes, expRes, donRes, foodRes, volRes] = await Promise.all([
+      const [stRes, expRes, donRes, foodRes, volRes, admRes] = await Promise.all([
         axios.get<StatsRecord>('/api/stats'),
         axios.get<{ expenses: ExpenseRecord[] }>('/api/expenses'),
         axios.get<{ donations: DonationRecord[] }>('/api/donations?limit=200'),
         axios.get<{ listings: FoodListingRecord[] }>('/api/food?all=true'),
         axios.get<{ volunteers: VolunteerRecord[] }>('/api/volunteers'),
+        axios.get<{ admins: AdminUserRecord[] }>('/api/admin/users'),
       ]);
       setStats(stRes.data);
       setExpenses(expRes.data.expenses || []);
       setDonations(donRes.data.donations || []);
       setFoodListings(foodRes.data.listings || []);
       setVolunteers(volRes.data.volunteers || []);
+      setAdminUsers(admRes.data.admins || []);
     } catch (err) {
       console.error('Admin load error:', err);
       showToast('error', 'Failed to refresh admin data.');
@@ -150,11 +174,13 @@ export default function AdminPanel() {
         const res = await axios.get<{
           authenticated: boolean;
           email: string | null;
+          role: AdminRole | null;
           demoHint: DemoHint | null;
         }>('/api/admin/auth');
         if (!active) return;
         setAuthenticated(res.data.authenticated);
         setAdminEmail(res.data.email || '');
+        setAdminRole(res.data.role || 'admin');
         setDemoHint(res.data.demoHint);
         setAuthChecked(true);
         if (res.data.authenticated) {
@@ -175,13 +201,15 @@ export default function AdminPanel() {
     setLoginError('');
     setLoginLoading(true);
     try {
-      const res = await axios.post<{ success: boolean; email: string }>(
-        '/api/admin/auth',
-        loginForm
-      );
+      const res = await axios.post<{
+        success: boolean;
+        email: string;
+        role: AdminRole;
+      }>('/api/admin/auth', loginForm);
       if (res.data.success) {
         setAuthenticated(true);
         setAdminEmail(res.data.email);
+        setAdminRole(res.data.role || 'admin');
         await loadDashboardData();
       }
     } catch (err) {
@@ -353,6 +381,71 @@ export default function AdminPanel() {
       await loadDashboardData();
     } catch {
       showToast('error', 'Failed to update volunteer.');
+    }
+  };
+
+  const generateTempPasscode = () => {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789@#';
+    let out = 'JK#';
+    for (let i = 0; i < 8; i++) {
+      out += chars[Math.floor(Math.random() * chars.length)];
+    }
+    setNewAdminForm((prev) => ({ ...prev, password: out }));
+  };
+
+  const handleCreateAdminUser = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCreatingAdmin(true);
+    setAdminInviteBanner(null);
+    try {
+      const res = await axios.post<{
+        success: boolean;
+        admin: AdminUserRecord;
+        emailResult: { sent: boolean; reason?: string; previewText: string };
+      }>('/api/admin/users', newAdminForm);
+
+      if (res.data.success) {
+        setAdminInviteBanner({
+          email: res.data.admin.email,
+          sent: res.data.emailResult.sent,
+          reason: res.data.emailResult.reason,
+          previewText: res.data.emailResult.previewText,
+        });
+        showToast(
+          'success',
+          res.data.emailResult.sent
+            ? `Admin created & access email sent to ${res.data.admin.email}!`
+            : `Admin ${res.data.admin.email} created! Copy or send credentials below.`
+        );
+        setNewAdminForm({ name: '', email: '', password: '', role: 'admin' });
+        await loadDashboardData();
+      }
+    } catch (err) {
+      const msg = axios.isAxiosError(err)
+        ? (err.response?.data as { error?: string } | undefined)?.error
+        : undefined;
+      showToast('error', msg || 'Failed to add admin user.');
+    } finally {
+      setCreatingAdmin(false);
+    }
+  };
+
+  const handleToggleAdminActive = async (admin: AdminUserRecord) => {
+    try {
+      await axios.patch('/api/admin/users', {
+        id: admin._id,
+        isActive: !admin.isActive,
+      });
+      showToast(
+        'success',
+        `${admin.email} ${admin.isActive ? 'disabled' : 'activated'}.`
+      );
+      await loadDashboardData();
+    } catch (err) {
+      const msg = axios.isAxiosError(err)
+        ? (err.response?.data as { error?: string } | undefined)?.error
+        : undefined;
+      showToast('error', msg || 'Failed to update admin status.');
     }
   };
 
@@ -549,8 +642,11 @@ export default function AdminPanel() {
                 <Heart size={18} fill="var(--primary)" color="var(--primary)" />
               </div>
               <div>
-                <h2>FeedOne Admin</h2>
+                <h2>Jankalyan Admin</h2>
                 <p>{adminEmail}</p>
+                <span className={styles.rolePill}>
+                  {adminRole === 'super_admin' ? 'Super Admin' : 'Admin'}
+                </span>
               </div>
             </div>
             <button
@@ -609,6 +705,14 @@ export default function AdminPanel() {
               {pendingVolCount > 0 && (
                 <span className={styles.navBadge}>{pendingVolCount}</span>
               )}
+            </button>
+            <button
+              type="button"
+              className={activeTab === 'admins' ? styles.active : ''}
+              onClick={() => selectTab('admins')}
+            >
+              <KeyRound size={18} />
+              <span>Admins ({adminUsers.length})</span>
             </button>
           </nav>
         </div>
@@ -1443,6 +1547,221 @@ export default function AdminPanel() {
                       </tr>
                     ))
                   )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* ADMINS & ACCESS TAB */}
+        {activeTab === 'admins' && (
+          <div className={styles.tabContent}>
+            <header className={styles.contentHeader}>
+              <div>
+                <h1>Admins &amp; Access Control</h1>
+                <p className={styles.subtext}>
+                  Grant admin access to team members by email &amp; passcode — sends an
+                  automatic &ldquo;You Got Admin Access&rdquo; notification email.
+                </p>
+              </div>
+            </header>
+
+            <form className={styles.cardForm} onSubmit={handleCreateAdminUser}>
+              <h3>
+                <UserPlus size={18} /> Grant Admin Access to New Member
+              </h3>
+              <div className={styles.formGrid}>
+                <input
+                  type="text"
+                  placeholder="Admin Full Name"
+                  required
+                  value={newAdminForm.name}
+                  onChange={(e) =>
+                    setNewAdminForm({ ...newAdminForm, name: e.target.value })
+                  }
+                />
+                <input
+                  type="email"
+                  placeholder="Admin Email Address"
+                  required
+                  value={newAdminForm.email}
+                  onChange={(e) =>
+                    setNewAdminForm({ ...newAdminForm, email: e.target.value })
+                  }
+                />
+                <div className={styles.passRow}>
+                  <input
+                    type="text"
+                    placeholder="Passcode (min 6 chars)"
+                    minLength={6}
+                    required
+                    value={newAdminForm.password}
+                    onChange={(e) =>
+                      setNewAdminForm({ ...newAdminForm, password: e.target.value })
+                    }
+                  />
+                  <button
+                    type="button"
+                    onClick={generateTempPasscode}
+                    className={styles.secondarySmallBtn}
+                  >
+                    Generate
+                  </button>
+                </div>
+                {adminRole === 'super_admin' && (
+                  <select
+                    value={newAdminForm.role}
+                    onChange={(e) =>
+                      setNewAdminForm({
+                        ...newAdminForm,
+                        role: e.target.value as AdminRole,
+                      })
+                    }
+                  >
+                    <option value="admin">Admin</option>
+                    <option value="super_admin">Super Admin</option>
+                  </select>
+                )}
+              </div>
+              <button type="submit" className="btn-primary" disabled={creatingAdmin}>
+                <Mail size={16} />{' '}
+                {creatingAdmin
+                  ? 'Creating Admin & Sending Email...'
+                  : 'Add Admin & Send Access Email'}
+              </button>
+            </form>
+
+            {adminInviteBanner && (
+              <div
+                className={
+                  adminInviteBanner.sent
+                    ? styles.inviteSuccessBox
+                    : styles.inviteWarnBox
+                }
+              >
+                <div className={styles.inviteHeader}>
+                  <strong>
+                    {adminInviteBanner.sent
+                      ? `Email Sent to ${adminInviteBanner.email}`
+                      : `Admin Created for ${adminInviteBanner.email} (Email Fallback)`}
+                  </strong>
+                  <div className={styles.actions}>
+                    <button
+                      type="button"
+                      className={styles.secondarySmallBtn}
+                      onClick={() => {
+                        navigator.clipboard.writeText(adminInviteBanner.previewText);
+                        showToast('success', 'Access message copied to clipboard.');
+                      }}
+                    >
+                      <Copy size={14} /> Copy Message
+                    </button>
+                    <a
+                      className={styles.verifyBtn}
+                      href={`mailto:${encodeURIComponent(
+                        adminInviteBanner.email
+                      )}?subject=${encodeURIComponent(
+                        'You Got Admin Access — Social Worker Jankalyan Foundation Garhwa'
+                      )}&body=${encodeURIComponent(adminInviteBanner.previewText)}`}
+                    >
+                      <Mail size={14} /> Send via Mail App
+                    </a>
+                  </div>
+                </div>
+                {!adminInviteBanner.sent && adminInviteBanner.reason && (
+                  <p className={styles.inviteReason}>{adminInviteBanner.reason}</p>
+                )}
+                <pre className={styles.invitePreview}>
+                  {adminInviteBanner.previewText}
+                </pre>
+              </div>
+            )}
+
+            <div className={styles.tableWrapper}>
+              <table className={styles.dataTable}>
+                <thead>
+                  <tr>
+                    <th>Admin</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Added By</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {adminUsers.map((adm) => {
+                    const isSelf =
+                      adm.email.toLowerCase() === adminEmail.toLowerCase();
+                    return (
+                      <tr key={adm._id}>
+                        <td>
+                          <div className={styles.primaryCell}>{adm.name}</div>
+                          <div className={styles.mutedNote}>{adm.email}</div>
+                        </td>
+                        <td>
+                          <span
+                            className={
+                              adm.role === 'super_admin'
+                                ? styles.tagSuccess
+                                : styles.subBadge
+                            }
+                          >
+                            {adm.role === 'super_admin' ? 'Super Admin' : 'Admin'}
+                          </span>
+                        </td>
+                        <td>
+                          <span
+                            className={
+                              adm.isActive ? styles.tagSuccess : styles.tagWarning
+                            }
+                          >
+                            {adm.isActive ? 'Active' : 'Disabled'}
+                          </span>
+                        </td>
+                        <td>{adm.addedBy || 'system'}</td>
+                        <td>{new Date(adm.createdAt).toLocaleDateString('en-IN')}</td>
+                        <td>
+                          <div className={styles.actions}>
+                            {!isSelf && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleAdminActive(adm)}
+                                  className={styles.secondarySmallBtn}
+                                >
+                                  {adm.isActive ? 'Disable' : 'Activate'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setConfirmModal({
+                                      title: 'Remove Admin Access',
+                                      message: `Revoke and remove admin access for ${adm.email}?`,
+                                      onConfirm: async () => {
+                                        await axios.delete(
+                                          `/api/admin/users?id=${adm._id}`
+                                        );
+                                        showToast('success', 'Admin access removed.');
+                                        await loadDashboardData();
+                                      },
+                                    })
+                                  }
+                                  className={styles.deleteBtn}
+                                  title="Delete Admin"
+                                >
+                                  <Trash2 size={15} />
+                                </button>
+                              </>
+                            )}
+                            {isSelf && (
+                              <span className={styles.subBadge}>Current Session</span>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { cookies } from 'next/headers';
+import type { AdminRole } from '@/types';
 
 export const ADMIN_COOKIE_NAME = 'annseva_admin_session';
 
@@ -15,19 +16,41 @@ export function getAdminConfig() {
   return { email, password, secret, usingDefaultPassword };
 }
 
+export function hashPassword(password: string): string {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${derived}`;
+}
+
+export function verifyPassword(password: string, storedHash: string): boolean {
+  const parts = storedHash.split(':');
+  if (parts.length !== 2) return false;
+  const [salt, keyHex] = parts;
+  if (!salt || !keyHex) return false;
+
+  const derived = crypto.scryptSync(password, salt, 64);
+  const storedBuf = Buffer.from(keyHex, 'hex');
+  if (derived.length !== storedBuf.length) return false;
+  return crypto.timingSafeEqual(derived, storedBuf);
+}
+
 function signPayload(payload: string, secret: string): string {
   return crypto.createHmac('sha256', secret).update(payload).digest('hex');
 }
 
-export function createAdminSessionToken(email: string): string {
+export function createAdminSessionToken(email: string, role: AdminRole = 'admin'): string {
   const { secret } = getAdminConfig();
   const exp = Date.now() + 1000 * 60 * 60 * 24 * 7; // 7 days
-  const payload = Buffer.from(JSON.stringify({ email, exp })).toString('base64url');
+  const payload = Buffer.from(JSON.stringify({ email, role, exp })).toString('base64url');
   const sig = signPayload(payload, secret);
   return `${payload}.${sig}`;
 }
 
-export function verifyAdminSessionToken(token: string | undefined): { valid: boolean; email?: string } {
+export function verifyAdminSessionToken(token: string | undefined): {
+  valid: boolean;
+  email?: string;
+  role?: AdminRole;
+} {
   if (!token) return { valid: false };
   const parts = token.split('.');
   if (parts.length !== 2) return { valid: false };
@@ -44,18 +67,22 @@ export function verifyAdminSessionToken(token: string | undefined): { valid: boo
   try {
     const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as {
       email?: string;
+      role?: AdminRole;
       exp?: number;
     };
     if (!parsed.email || !parsed.exp || Date.now() > parsed.exp) {
       return { valid: false };
     }
-    return { valid: true, email: parsed.email };
+    return { valid: true, email: parsed.email, role: parsed.role || 'admin' };
   } catch {
     return { valid: false };
   }
 }
 
-export function verifyAdminCredentials(emailInput: string, passwordInput: string): boolean {
+export function verifyEnvSuperAdminCredentials(
+  emailInput: string,
+  passwordInput: string
+): boolean {
   const { email, password } = getAdminConfig();
   const normalizedEmail = emailInput.trim().toLowerCase();
 
@@ -74,9 +101,15 @@ export function verifyAdminCredentials(emailInput: string, passwordInput: string
   return emailMatch && passMatch;
 }
 
-export async function getAdminSession(): Promise<{ authenticated: boolean; email?: string }> {
+export async function getAdminSession(): Promise<{
+  authenticated: boolean;
+  email?: string;
+  role?: AdminRole;
+}> {
   const cookieStore = await cookies();
   const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
   const verified = verifyAdminSessionToken(token);
-  return verified.valid ? { authenticated: true, email: verified.email } : { authenticated: false };
+  return verified.valid
+    ? { authenticated: true, email: verified.email, role: verified.role }
+    : { authenticated: false };
 }

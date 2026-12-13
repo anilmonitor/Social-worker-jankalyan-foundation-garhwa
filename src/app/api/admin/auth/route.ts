@@ -4,8 +4,8 @@ import {
   createAdminSessionToken,
   getAdminConfig,
   getAdminSession,
-  verifyAdminCredentials,
 } from '@/lib/auth';
+import { authenticateAdmin } from '@/lib/dataStore';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +16,7 @@ export async function GET() {
     return NextResponse.json({
       authenticated: session.authenticated,
       email: session.email || null,
+      role: session.role || null,
       demoHint:
         !session.authenticated && usingDefaultPassword && process.env.NODE_ENV !== 'production'
           ? { email, defaultPasswordActive: true }
@@ -40,17 +41,22 @@ export async function POST(req: Request) {
       );
     }
 
-    if (!verifyAdminCredentials(email, password)) {
+    const authResult = await authenticateAdmin(email, password);
+    if (!authResult.authenticated || !authResult.email) {
       return NextResponse.json(
         { error: 'Invalid admin email or passcode' },
         { status: 401 }
       );
     }
 
-    const token = createAdminSessionToken(email.toLowerCase());
+    const token = createAdminSessionToken(
+      authResult.email,
+      authResult.role || 'admin'
+    );
     const response = NextResponse.json({
       success: true,
-      email: email.toLowerCase(),
+      email: authResult.email,
+      role: authResult.role || 'admin',
     });
 
     const isHttps =
