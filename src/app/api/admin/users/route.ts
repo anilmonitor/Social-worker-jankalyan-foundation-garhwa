@@ -41,16 +41,13 @@ export async function POST(req: Request) {
       name?: string;
       email?: string;
       password?: string;
-      role?: AdminRole;
     };
 
     const name = body.name?.trim() || '';
     const email = body.email?.trim().toLowerCase() || '';
     const password = body.password || '';
-    const requestedRole: AdminRole =
-      body.role === 'super_admin' && session.role === 'super_admin'
-        ? 'super_admin'
-        : 'admin';
+    // Only standard 'admin' accounts can be added from the Admin Panel (Super Admin is seeded only)
+    const requestedRole: AdminRole = 'admin';
 
     if (!name || !email || !email.includes('@')) {
       return NextResponse.json(
@@ -117,7 +114,6 @@ export async function PATCH(req: Request) {
     const body = (await req.json()) as {
       id?: string;
       isActive?: boolean;
-      role?: AdminRole;
       newPassword?: string;
       resendEmail?: boolean;
     };
@@ -156,19 +152,11 @@ export async function PATCH(req: Request) {
 
     const updates: Partial<{
       isActive: boolean;
-      role: AdminRole;
       password: string;
       lastNotifiedAt: Date;
     }> = {};
 
     if (typeof body.isActive === 'boolean') updates.isActive = body.isActive;
-    if (
-      body.role &&
-      ['admin', 'super_admin'].includes(body.role) &&
-      session.role === 'super_admin'
-    ) {
-      updates.role = body.role;
-    }
     if (body.newPassword && body.newPassword.length >= 6) {
       updates.password = body.newPassword;
     }

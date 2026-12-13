@@ -21,7 +21,6 @@ import {
   ArrowLeft,
   CheckCircle2,
   Copy,
-  Database,
   Download,
   Edit3,
   ExternalLink,
@@ -92,7 +91,6 @@ export default function AdminPanel() {
     name: '',
     email: '',
     password: '',
-    role: 'admin' as AdminRole,
   });
   const [adminInviteBanner, setAdminInviteBanner] = useState<{
     email: string;
@@ -417,7 +415,7 @@ export default function AdminPanel() {
             ? `Admin created & access email sent to ${res.data.admin.email}!`
             : `Admin ${res.data.admin.email} created! Copy or send credentials below.`
         );
-        setNewAdminForm({ name: '', email: '', password: '', role: 'admin' });
+        setNewAdminForm({ name: '', email: '', password: '' });
         await loadDashboardData();
       }
     } catch (err) {
@@ -623,6 +621,33 @@ export default function AdminPanel() {
         </Link>
       </header>
 
+      {/* Mobile Quick Tabs Bar */}
+      <div className={styles.mobileQuickBar} role="tablist" aria-label="Quick Admin Tabs">
+        {(
+          [
+            { id: 'overview', label: 'Overview' },
+            { id: 'expenses', label: 'Expenses' },
+            { id: 'donations', label: 'Donors' },
+            { id: 'food', label: `Food${pendingFoodCount > 0 ? ` (${pendingFoodCount})` : ''}` },
+            { id: 'volunteers', label: `Volunteers${pendingVolCount > 0 ? ` (${pendingVolCount})` : ''}` },
+            { id: 'admins', label: 'Admins' },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab.id}
+            onClick={() => selectTab(tab.id)}
+            className={`${styles.mobileQuickTab} ${
+              activeTab === tab.id ? styles.mobileQuickTabActive : ''
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
       {mobileNavOpen && (
         <div
           className={styles.mobileBackdrop}
@@ -718,13 +743,6 @@ export default function AdminPanel() {
         </div>
 
         <div className={styles.sidebarFooter}>
-          <div className={styles.storageChip}>
-            <Database size={14} />
-            <span>
-              Storage:{' '}
-              {stats?.storageMode === 'mongodb' ? 'MongoDB Cloud' : 'Local Persistent DB'}
-            </span>
-          </div>
           <Link href="/" className={styles.viewSiteBtn}>
             <ExternalLink size={15} /> View Public Website
           </Link>
@@ -1029,19 +1047,19 @@ export default function AdminPanel() {
                   ) : (
                     filteredExpenses.map((exp) => (
                       <tr key={exp._id}>
-                        <td>{new Date(exp.date).toLocaleDateString('en-IN')}</td>
-                        <td>
+                        <td data-label="Date">{new Date(exp.date).toLocaleDateString('en-IN')}</td>
+                        <td data-label="Purpose">
                           <div className={styles.primaryCell}>{exp.purpose}</div>
                           <span className={styles.subBadge}>
                             {exp.category || 'Meals'}
                           </span>
                         </td>
-                        <td className={styles.neg}>
+                        <td data-label="Amount" className={styles.neg}>
                           -₹{exp.amount.toLocaleString('en-IN')}
                         </td>
-                        <td>{exp.peopleServed}</td>
-                        <td>{exp.location}</td>
-                        <td>
+                        <td data-label="Served">{exp.peopleServed}</td>
+                        <td data-label="Location">{exp.location}</td>
+                        <td data-label="Actions">
                           <div className={styles.actions}>
                             <button
                               type="button"
@@ -1186,23 +1204,23 @@ export default function AdminPanel() {
                   ) : (
                     filteredDonations.map((don) => (
                       <tr key={don._id}>
-                        <td>
+                        <td data-label="Donor">
                           <div className={styles.primaryCell}>{don.name}</div>
                           {don.message && (
                             <small className={styles.mutedNote}>{don.message}</small>
                           )}
                         </td>
-                        <td className={styles.pos}>
+                        <td data-label="Amount" className={styles.pos}>
                           ₹{don.amount.toLocaleString('en-IN')}
                         </td>
-                        <td>{don.city}</td>
-                        <td>
+                        <td data-label="City">{don.city}</td>
+                        <td data-label="Mode">
                           <span className={styles.subBadge}>
                             {don.paymentMethod || 'UPI'}
                           </span>
                         </td>
-                        <td>{new Date(don.createdAt).toLocaleDateString('en-IN')}</td>
-                        <td>
+                        <td data-label="Date">{new Date(don.createdAt).toLocaleDateString('en-IN')}</td>
+                        <td data-label="Actions">
                           <button
                             type="button"
                             onClick={() =>
@@ -1303,7 +1321,7 @@ export default function AdminPanel() {
                   ) : (
                     filteredFood.map((item) => (
                       <tr key={item._id}>
-                        <td>
+                        <td data-label="Donor">
                           <div className={styles.primaryCell}>{item.donorName}</div>
                           <a
                             href={`tel:${item.contactNumber.replace(/\s+/g, '')}`}
@@ -1312,7 +1330,7 @@ export default function AdminPanel() {
                             <Phone size={12} /> {item.contactNumber}
                           </a>
                         </td>
-                        <td>
+                        <td data-label="Food">
                           <span
                             className={
                               item.foodType === 'Veg'
@@ -1324,8 +1342,8 @@ export default function AdminPanel() {
                           </span>
                           <div className={styles.foodDesc}>{item.description}</div>
                         </td>
-                        <td>{item.quantity}</td>
-                        <td>
+                        <td data-label="Qty">{item.quantity}</td>
+                        <td data-label="Location">
                           <div className={styles.addressCell}>{item.location.address}</div>
                           {item.claimedBy && (
                             <small className={styles.mutedNote}>
@@ -1333,7 +1351,7 @@ export default function AdminPanel() {
                             </small>
                           )}
                         </td>
-                        <td>
+                        <td data-label="Verified">
                           <span
                             className={
                               item.isVerified ? styles.tagSuccess : styles.tagPending
@@ -1342,7 +1360,7 @@ export default function AdminPanel() {
                             {item.isVerified ? 'Verified' : 'Pending'}
                           </span>
                         </td>
-                        <td>
+                        <td data-label="Status">
                           <select
                             className={styles.statusSelect}
                             value={item.status}
@@ -1359,7 +1377,7 @@ export default function AdminPanel() {
                             <option value="Completed">Completed</option>
                           </select>
                         </td>
-                        <td>
+                        <td data-label="Actions">
                           <div className={styles.actions}>
                             {!item.isVerified ? (
                               <button
@@ -1468,13 +1486,13 @@ export default function AdminPanel() {
                   ) : (
                     filteredVolunteers.map((vol) => (
                       <tr key={vol._id}>
-                        <td>
+                        <td data-label="Volunteer">
                           <div className={styles.primaryCell}>{vol.name}</div>
                           <small className={styles.mutedNote}>
                             Joined {new Date(vol.createdAt).toLocaleDateString('en-IN')}
                           </small>
                         </td>
-                        <td>
+                        <td data-label="Contact">
                           <a
                             href={`tel:${vol.phone.replace(/\s+/g, '')}`}
                             className={styles.phoneLink}
@@ -1485,14 +1503,14 @@ export default function AdminPanel() {
                             <div className={styles.mutedNote}>{vol.email}</div>
                           )}
                         </td>
-                        <td>{vol.city}</td>
-                        <td>
+                        <td data-label="City">{vol.city}</td>
+                        <td data-label="Interest">
                           <span className={styles.subBadge}>{vol.interests}</span>
                           {vol.availability && (
                             <div className={styles.mutedNote}>{vol.availability}</div>
                           )}
                         </td>
-                        <td>
+                        <td data-label="Status">
                           <span
                             className={
                               vol.status === 'Active'
@@ -1505,7 +1523,7 @@ export default function AdminPanel() {
                             {vol.status}
                           </span>
                         </td>
-                        <td>
+                        <td data-label="Actions">
                           <div className={styles.actions}>
                             {vol.status !== 'Active' ? (
                               <button
@@ -1608,20 +1626,6 @@ export default function AdminPanel() {
                     Generate
                   </button>
                 </div>
-                {adminRole === 'super_admin' && (
-                  <select
-                    value={newAdminForm.role}
-                    onChange={(e) =>
-                      setNewAdminForm({
-                        ...newAdminForm,
-                        role: e.target.value as AdminRole,
-                      })
-                    }
-                  >
-                    <option value="admin">Admin</option>
-                    <option value="super_admin">Super Admin</option>
-                  </select>
-                )}
               </div>
               <button type="submit" className="btn-primary" disabled={creatingAdmin}>
                 <Mail size={16} />{' '}
@@ -1695,11 +1699,11 @@ export default function AdminPanel() {
                       adm.email.toLowerCase() === adminEmail.toLowerCase();
                     return (
                       <tr key={adm._id}>
-                        <td>
+                        <td data-label="Admin">
                           <div className={styles.primaryCell}>{adm.name}</div>
                           <div className={styles.mutedNote}>{adm.email}</div>
                         </td>
-                        <td>
+                        <td data-label="Role">
                           <span
                             className={
                               adm.role === 'super_admin'
@@ -1710,7 +1714,7 @@ export default function AdminPanel() {
                             {adm.role === 'super_admin' ? 'Super Admin' : 'Admin'}
                           </span>
                         </td>
-                        <td>
+                        <td data-label="Status">
                           <span
                             className={
                               adm.isActive ? styles.tagSuccess : styles.tagWarning
@@ -1719,9 +1723,9 @@ export default function AdminPanel() {
                             {adm.isActive ? 'Active' : 'Disabled'}
                           </span>
                         </td>
-                        <td>{adm.addedBy || 'system'}</td>
-                        <td>{new Date(adm.createdAt).toLocaleDateString('en-IN')}</td>
-                        <td>
+                        <td data-label="Added By">{adm.addedBy || 'system'}</td>
+                        <td data-label="Created">{new Date(adm.createdAt).toLocaleDateString('en-IN')}</td>
+                        <td data-label="Actions">
                           <div className={styles.actions}>
                             {!isSelf && (
                               <>
