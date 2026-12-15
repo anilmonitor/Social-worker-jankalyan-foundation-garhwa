@@ -37,7 +37,6 @@ export default function TransparencyPreview() {
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.textContent}>
-            <div className={styles.badge}>Live Financial Openness</div>
             <h2>Where does every rupee go?</h2>
             <p>
               We believe in 100% open-book accountability. Our public dashboard tracks

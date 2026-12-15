@@ -5,7 +5,6 @@ import Hero from '@/components/home/Hero';
 import HowItWorks from '@/components/home/HowItWorks';
 import DonationForm from '@/components/donations/DonationForm';
 import TransparencyPreview from '@/components/home/TransparencyPreview';
-import ImpactMap from '@/components/home/ImpactMap';
 import TopDonors from '@/components/home/TopDonors';
 import { buildPageMetadata } from '@/lib/seo';
 import styles from './page.module.css';
@@ -34,7 +33,6 @@ export default function Home() {
         <div className="container">
           <div className={styles.gridTwoCols}>
             <div className={styles.textContent}>
-              <span className={styles.kicker}>Food for Hunger • Direct Meal Seva</span>
               <h2 className={styles.sectionTitle}>Make a Difference Today</h2>
               <p className={styles.sectionDesc}>
                 Aapka ek chhota sa yogdaan kisi zarooratmand ko garam aur poshtik bhojan
@@ -81,7 +79,6 @@ export default function Home() {
       </section>
 
       <TransparencyPreview />
-      <ImpactMap />
       <TopDonors />
       <Footer />
     </main>

@@ -46,7 +46,6 @@ export default function HowItWorks() {
     <section className={styles.section}>
       <div className="container">
         <div className={styles.header}>
-          <span className={styles.kicker}>Built For Every Citizen</span>
           <h2>Four Simple Ways to Create Impact</h2>
           <p>
             Whether you want to fund a meal, prevent food waste, volunteer locally, or

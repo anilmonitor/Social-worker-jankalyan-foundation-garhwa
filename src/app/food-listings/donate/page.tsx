@@ -24,9 +24,6 @@ export default function DonateFoodPage() {
       <section className={styles.heroSection}>
         <div className="container">
           <div className={styles.heroInner}>
-            <span className={styles.heroBadge}>
-              Zero Food Waste • Garhwa Ranka More &amp; India
-            </span>
             <h1>Share Surplus Food</h1>
             <p>
               Khana waste na hone dein — aapki ek chhoti si koshish aaj raat kisi bhukhe ka

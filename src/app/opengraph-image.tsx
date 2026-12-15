@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { ImageResponse } from 'next/og';
 
 export const alt =
@@ -11,6 +13,14 @@ export const size = {
 export const contentType = 'image/png';
 
 export default function OpenGraphImage() {
+  let logoSrc: string | null = null;
+  try {
+    const logoPath = path.join(process.cwd(), 'public', 'images', 'org-logo.png');
+    logoSrc = `data:image/png;base64,${fs.readFileSync(logoPath).toString('base64')}`;
+  } catch {
+    logoSrc = null;
+  }
+
   return new ImageResponse(
     (
       <div
@@ -30,18 +40,28 @@ export default function OpenGraphImage() {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '14px',
-            background: '#ffffff',
-            border: '2px solid #fdba74',
-            padding: '12px 24px',
-            borderRadius: '999px',
-            alignSelf: 'flex-start',
-            fontSize: 22,
-            fontWeight: 700,
-            color: '#c2410c',
+            gap: '20px',
           }}
         >
-          <span>Garhwa Ranka More • Food for Hunger • Zero-Waste Food Rescue</span>
+          {logoSrc && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={logoSrc}
+              alt="Logo"
+              width={92}
+              height={92}
+              style={{ borderRadius: '50%' }}
+            />
+          )}
+          <span
+            style={{
+              fontSize: 24,
+              fontWeight: 700,
+              color: '#c2410c',
+            }}
+          >
+            Garhwa Ranka More • Food for Hunger • Zero-Waste Food Rescue
+          </span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>

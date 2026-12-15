@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import axios from 'axios';
 import styles from './admin.module.css';
@@ -25,12 +26,10 @@ import {
   Download,
   Edit3,
   ExternalLink,
-  Heart,
   ImagePlus,
   IndianRupee,
   KeyRound,
   LayoutDashboard,
-  Lock,
   LogOut,
   Mail,
   Menu,
@@ -546,8 +545,18 @@ export default function AdminPanel() {
       <div className={styles.loginShell}>
         <div className={styles.loginCard}>
           <div className={styles.loginTopRow}>
-            <div className={styles.loginBadge}>
-              <Lock size={16} /> Secure Admin Portal
+            <div className={styles.loginBrandRow}>
+              <div className={styles.loginLogoWrap}>
+                <Image
+                  src="/images/org-logo.png"
+                  alt="Social Worker Jankalyan Foundation Garhwa Logo"
+                  width={48}
+                  height={48}
+                  className={styles.brandLogoImg}
+                  priority
+                />
+              </div>
+              <span className={styles.loginPortalLabel}>Admin Portal</span>
             </div>
             <ThemeToggle variant="compact" />
           </div>
@@ -682,7 +691,14 @@ export default function AdminPanel() {
           <div className={styles.adminInfo}>
             <div className={styles.brandRow}>
               <div className={styles.brandIcon}>
-                <Heart size={18} fill="var(--primary)" color="var(--primary)" />
+                <Image
+                  src="/images/org-logo.png"
+                  alt="Social Worker Jankalyan Foundation Garhwa"
+                  width={42}
+                  height={42}
+                  priority
+                  className={styles.brandLogoImg}
+                />
               </div>
               <div>
                 <h2>Social Worker Jankalyan Foundation Garhwa</h2>

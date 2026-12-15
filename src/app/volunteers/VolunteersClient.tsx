@@ -118,10 +118,6 @@ export default function VolunteersPage() {
       <Navbar />
       <section className={styles.hero}>
         <div className="container">
-          <div className={styles.badge}>
-            Social Worker Jankalyan Foundation Garhwa •{' '}
-            {summary ? `${summary.activeVolunteers}+ Active Volunteers` : 'Join Us'}
-          </div>
           <h1>Be the Change You Wish to See</h1>
           <p>
             Garhwa Ranka More se poore India tak — Food for Hunger mission ke saath judein,

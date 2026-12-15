@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -51,7 +52,14 @@ export default function Navbar() {
             aria-label="Social Worker Jankalyan Foundation Garhwa Home"
           >
             <div className={styles.logoIcon}>
-              <Heart size={20} fill="var(--primary)" color="var(--primary)" />
+              <Image
+                src="/images/org-logo.png"
+                alt="Social Worker Jankalyan Foundation Garhwa"
+                width={42}
+                height={42}
+                className={styles.logoImg}
+                priority
+              />
             </div>
             <div className={styles.logoText}>
               <span className={styles.mainTitle}>Social Worker Jankalyan</span>
@@ -119,7 +127,14 @@ export default function Navbar() {
         <div className={styles.drawerHeader}>
           <div className={styles.logo}>
             <div className={styles.logoIcon}>
-              <Heart size={18} fill="var(--primary)" color="var(--primary)" />
+              <Image
+                src="/images/org-logo.png"
+                alt="Social Worker Jankalyan Foundation Garhwa"
+                width={40}
+                height={40}
+                className={styles.logoImg}
+                priority
+              />
             </div>
             <div className={styles.logoText}>
               <span className={styles.mainTitle}>Social Worker Jankalyan</span>

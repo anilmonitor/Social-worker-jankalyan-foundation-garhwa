@@ -1,25 +1,17 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import axios from 'axios';
 import styles from './Hero.module.css';
 import type { StatsRecord } from '@/types';
 import {
   ArrowRight,
-  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Heart,
-  MapPin,
-  ShieldCheck,
-  Sparkles,
   UtensilsCrossed,
 } from 'lucide-react';
-
-const PRESET_AMOUNTS = [
-  { amount: 100, meals: 5, label: '₹100' },
-  { amount: 500, meals: 25, label: '₹500' },
-  { amount: 1000, meals: 50, label: '₹1,000' },
-  { amount: 2500, meals: 125, label: '₹2,500' },
-];
 
 const ROTATING_PHRASES = [
   'Food for Nearby People',
@@ -30,16 +22,47 @@ const ROTATING_PHRASES = [
   'Share Surplus Food',
 ];
 
+const HERO_GALLERY = [
+  {
+    src: '/images/hero-seva-relief.jpg',
+    alt: 'Volunteers serving freshly cooked dal, rice, and vegetable meals to elderly neighborhood residents',
+    tag: 'Community Meal Seva',
+    title: 'Daily Hot Meals Served With Dignity',
+    subtitle: 'Fresh dal, steamed rice, and seasonal sabzi shared with elders and families.',
+  },
+  {
+    src: '/images/hero-seva-kitchen.jpg',
+    alt: 'Hands packing steaming khichdi, chapati rotis, and mixed vegetable curry inside community kitchen',
+    tag: 'Community Kitchen',
+    title: 'Nutritious Khichdi, Roti & Veg Preparation',
+    subtitle: 'Cleanly cooked warm food packets prepared fresh every day.',
+  },
+  {
+    src: '/images/hero-seva-sharing.jpg',
+    alt: 'Volunteers handing healthy food packets, fruits, and clean water to happy children and workers',
+    tag: 'Street Food Relief',
+    title: 'Reaching Children & Daily Workers Nearby',
+    subtitle: 'Bringing nourishing meals, fresh fruits, and smiles to local neighborhoods.',
+  },
+];
+
 export default function Hero() {
-  const [selectedAmount, setSelectedAmount] = useState(500);
   const [phraseIndex, setPhraseIndex] = useState(0);
+  const [photoIndex, setPhotoIndex] = useState(0);
   const [stats, setStats] = useState<StatsRecord | null>(null);
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    const phraseTimer = setInterval(() => {
       setPhraseIndex((prev) => (prev + 1) % ROTATING_PHRASES.length);
     }, 2600);
-    return () => clearInterval(timer);
+    return () => clearInterval(phraseTimer);
+  }, []);
+
+  useEffect(() => {
+    const photoTimer = setInterval(() => {
+      setPhotoIndex((prev) => (prev + 1) % HERO_GALLERY.length);
+    }, 4500);
+    return () => clearInterval(photoTimer);
   }, []);
 
   useEffect(() => {
@@ -69,8 +92,13 @@ export default function Hero() {
     return num.toLocaleString('en-IN');
   };
 
-  const mealsPreview = Math.max(1, Math.floor(selectedAmount / 20));
-  const latestDrive = stats?.recentExpenses?.[0];
+  const activePhoto = HERO_GALLERY[photoIndex];
+
+  const prevPhoto = () =>
+    setPhotoIndex((prev) => (prev - 1 + HERO_GALLERY.length) % HERO_GALLERY.length);
+
+  const nextPhoto = () =>
+    setPhotoIndex((prev) => (prev + 1) % HERO_GALLERY.length);
 
   return (
     <section className={styles.hero}>
@@ -80,11 +108,6 @@ export default function Hero() {
       <div className="container">
         <div className={styles.heroGrid}>
           <div className={styles.content}>
-            <div className={styles.badge}>
-              <Sparkles size={15} />
-              <span>Ranka More, Garhwa • Jharkhand &amp; India</span>
-            </div>
-
             <h1 className={styles.title}>
               <span className={styles.orgTitle}>
                 Social Worker Jankalyan Foundation Garhwa
@@ -102,14 +125,14 @@ export default function Hero() {
 
             <p className={styles.description}>
               Garhwa Ranka More se poore India tak — aapka ek chhota sa yogdaan kisi
-              bhukhe ko garam khana aur nayi ummeed de sakta hai. 100% transparent
-              donations &amp; verified photo proofs.
+              bhukhe ko garam khana aur nayi ummeed de sakta hai. Har din taaza bhojan,
+              surplus food rescue aur seva drives.
             </p>
 
             <div className={styles.hindiQuotes}>
-              <p>❂ हे ईश्वर मुझे अधिक लेने के नहीं, अधिक देने के योग्य बनाओ</p>
-              <p>❂ यदि आप सौ लोगों को भोजन नहीं दे सकते तो सिर्फ एक को भोजन दीजिए</p>
-              <p>❂ Ek koshish insaniyat ke naam — Food for Hunger, Garhwa Ranka More.</p>
+              <p>❂ कोई भी भूखा न सोए — आइए मिलकर हर जरूरतमंद तक ताज़ा भोजन पहुँचाएँ।</p>
+              <p>❂ किसी भूखे को एक वक्त की रोटी देना सबसे बड़ी इंसानियत और सच्ची सेवा है।</p>
+              <p>❂ Ek thali pyaar aur ummeed ki — Food for Needy People, Garhwa &amp; India.</p>
             </div>
 
             <div className={styles.actions}>
@@ -125,18 +148,6 @@ export default function Hero() {
                 <span>View Impact Logs</span>
                 <ArrowRight size={16} />
               </Link>
-            </div>
-
-            <div className={styles.trustRow}>
-              <span>
-                <CheckCircle2 size={15} /> Instant Digital Receipt
-              </span>
-              <span>
-                <CheckCircle2 size={15} /> Photo-Verified Drives
-              </span>
-              <span>
-                <CheckCircle2 size={15} /> 0% Admin Fees
-              </span>
             </div>
 
             <div className={styles.stats}>
@@ -162,69 +173,79 @@ export default function Hero() {
           <div className={styles.showcaseCard}>
             <div className={styles.cardTop}>
               <span className={styles.liveChip}>
-                <span className={styles.liveDot} /> Live Meal Calculator
+                <span className={styles.liveDot} /> Community Food Seva
               </span>
-              <span className={styles.rateTag}>₹20 = 1 Fresh Meal</span>
+              <span className={styles.slideCounter}>
+                {photoIndex + 1} / {HERO_GALLERY.length}
+              </span>
             </div>
 
-            <h2 className={styles.cardHeading}>See What Your Kindness Feeds</h2>
-            <p className={styles.cardSub}>
-              Choose a quick contribution below — every rupee goes directly toward meals.
-            </p>
+            <div className={styles.mainPhotoWrap}>
+              <Image
+                key={activePhoto.src}
+                src={activePhoto.src}
+                alt={activePhoto.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 48vw"
+                priority
+                className={styles.mainPhoto}
+              />
+              <div className={styles.photoOverlay} />
 
-            <div className={styles.presetGrid}>
-              {PRESET_AMOUNTS.map((item) => (
+              <button
+                type="button"
+                onClick={prevPhoto}
+                className={`${styles.navArrow} ${styles.prevArrow}`}
+                aria-label="Previous seva photo"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={nextPhoto}
+                className={`${styles.navArrow} ${styles.nextArrow}`}
+                aria-label="Next seva photo"
+              >
+                <ChevronRight size={18} />
+              </button>
+
+              <div className={styles.photoCaption}>
+                <span className={styles.photoTag}>{activePhoto.tag}</span>
+                <h3>{activePhoto.title}</h3>
+                <p>{activePhoto.subtitle}</p>
+              </div>
+            </div>
+
+            <div className={styles.thumbGrid} role="tablist" aria-label="Food seva gallery">
+              {HERO_GALLERY.map((item, idx) => (
                 <button
-                  key={item.amount}
+                  key={item.src}
                   type="button"
-                  onClick={() => setSelectedAmount(item.amount)}
-                  className={`${styles.presetBtn} ${
-                    selectedAmount === item.amount ? styles.presetActive : ''
+                  role="tab"
+                  aria-selected={photoIndex === idx}
+                  aria-label={`View photo ${idx + 1}: ${item.title}`}
+                  onClick={() => setPhotoIndex(idx)}
+                  className={`${styles.thumbBtn} ${
+                    photoIndex === idx ? styles.thumbActive : ''
                   }`}
                 >
-                  <strong>{item.label}</strong>
-                  <span>{item.meals} Meals</span>
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="160px"
+                    className={styles.thumbImg}
+                  />
                 </button>
               ))}
             </div>
 
-            <div className={styles.impactResult}>
-              <div>
-                <span className={styles.impactLabel}>Your Contribution Impact</span>
-                <h3>{mealsPreview} Warm Meals Served</h3>
-              </div>
-              <div className={styles.impactEmoji} aria-hidden="true">
-                🍲
-              </div>
-            </div>
-
-            <Link
-              href={`/donate?amount=${selectedAmount}`}
-              className={`btn-primary ${styles.cardCta}`}
-            >
-              <span>Donate ₹{selectedAmount.toLocaleString('en-IN')} Now</span>
-              <ArrowRight size={17} />
-            </Link>
-
-            <div className={styles.latestDriveBox}>
-              <div className={styles.driveHeader}>
-                <ShieldCheck size={16} color="var(--accent)" />
-                <span>Latest Verified Distribution</span>
-              </div>
-              {latestDrive ? (
-                <div className={styles.driveMeta}>
-                  <strong>{latestDrive.purpose}</strong>
-                  <p>
-                    <MapPin size={13} /> {latestDrive.location} •{' '}
-                    <b>{latestDrive.peopleServed} people served</b>
-                  </p>
-                </div>
-              ) : (
-                <div className={styles.driveMeta}>
-                  <strong>Community Meal Drives Active Daily</strong>
-                  <p>100% public expense proofs tracked on our transparency ledger.</p>
-                </div>
-              )}
+            <div className={styles.galleryFooter}>
+              <p>Har din zarooratmand tak garam aur poshtik bhojan.</p>
+              <Link href="/food-listings" className={styles.galleryLink}>
+                <span>Explore Nearby Food</span>
+                <ArrowRight size={15} />
+              </Link>
             </div>
           </div>
         </div>

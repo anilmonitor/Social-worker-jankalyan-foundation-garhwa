@@ -152,26 +152,6 @@
   text-decoration: underline;
 }
 
-.trustRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.1rem;
-  margin-bottom: 2.25rem;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.trustRow span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.trustRow svg {
-  color: var(--accent);
-}
-
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -192,16 +172,16 @@
   font-weight: 600;
 }
 
-/* Right Showcase Card */
+/* Right Visual Seva Photo Gallery Card */
 .showcaseCard {
   background: var(--surface);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-xl);
-  padding: 2rem;
+  padding: 1.35rem;
   box-shadow: var(--shadow-xl);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 0.95rem;
 }
 
 .cardTop {
@@ -232,137 +212,184 @@
   box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
 }
 
-.rateTag {
-  font-size: 0.78rem;
+.slideCounter {
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--primary-deep);
   background: var(--bg-soft);
-  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border-warm);
+  padding: 0.25rem 0.65rem;
   border-radius: var(--radius-full);
 }
 
-.cardHeading {
-  font-size: 1.45rem;
-  color: var(--text-main);
-}
-
-.cardSub {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-top: -0.6rem;
-}
-
-.presetGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-}
-
-.presetBtn {
-  background: var(--bg-subtle);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 0.85rem 1rem;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.presetBtn strong {
-  font-size: 1.1rem;
-  color: var(--text-main);
-}
-
-.presetBtn span {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-soft);
-}
-
-.presetBtn:hover {
-  border-color: var(--primary);
-  background: var(--bg-soft);
-}
-
-.presetActive {
-  border-color: var(--primary);
-  background: var(--bg-soft);
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
-}
-
-.presetActive strong {
-  color: var(--primary-deep);
-}
-
-.impactResult {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  color: white;
-  border-radius: var(--radius-md);
-  padding: 1.15rem 1.25rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-}
-
-.impactLabel {
-  display: block;
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #94a3b8;
-  margin-bottom: 0.2rem;
-}
-
-.impactResult h3 {
-  font-size: 1.25rem;
-  color: #fbbf24;
-}
-
-.impactEmoji {
-  font-size: 2rem;
-}
-
-.cardCta {
+.mainPhotoWrap {
+  position: relative;
   width: 100%;
-  padding: 0.95rem 1.5rem;
-  font-size: 1rem;
-}
-
-.latestDriveBox {
-  background: var(--bg-subtle);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 0.95rem 1rem;
+  background: var(--bg-subtle);
 }
 
-.driveHeader {
+.mainPhoto {
+  object-fit: cover;
+  animation: photoFade 0.4s ease-out;
+}
+
+@keyframes photoFade {
+  from {
+    opacity: 0.7;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.photoOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.92) 0%,
+    rgba(15, 23, 42, 0.42) 48%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.navArrow {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.76rem;
+  justify-content: center;
+  z-index: 2;
+  backdrop-filter: blur(4px);
+}
+
+.navArrow:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary);
+}
+
+.prevArrow {
+  left: 0.65rem;
+}
+
+.nextArrow {
+  right: 0.65rem;
+}
+
+.photoCaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1rem 1.1rem;
+  color: #ffffff;
+  z-index: 2;
+}
+
+.photoTag {
+  display: inline-block;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent);
+  letter-spacing: 0.06em;
+  background: rgba(249, 115, 22, 0.9);
+  color: #ffffff;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-full);
   margin-bottom: 0.35rem;
 }
 
-.driveMeta strong {
-  display: block;
-  font-size: 0.9rem;
-  color: var(--text-main);
-  margin-bottom: 0.25rem;
+.photoCaption h3 {
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: #ffffff;
+  margin-bottom: 0.2rem;
 }
 
-.driveMeta p {
+.photoCaption p {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #e2e8f0;
+}
+
+.thumbGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+}
+
+.thumbBtn {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  opacity: 0.72;
+  transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.thumbBtn:hover {
+  opacity: 1;
+}
+
+.thumbActive {
+  border-color: var(--primary);
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+}
+
+.thumbImg {
+  object-fit: cover;
+}
+
+.galleryFooter {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   flex-wrap: wrap;
-  gap: 0.3rem;
-  font-size: 0.8rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border);
+}
+
+.galleryFooter p {
+  font-size: 0.82rem;
   color: var(--text-muted);
+  font-weight: 500;
+}
+
+.galleryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary-deep);
+}
+
+.galleryLink:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mainPhoto {
+    animation: none;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -395,6 +422,15 @@
     justify-content: center;
   }
   .showcaseCard {
-    padding: 1.35rem;
+    padding: 1rem;
+  }
+  .photoCaption {
+    padding: 0.75rem 0.85rem;
+  }
+  .photoCaption h3 {
+    font-size: 0.96rem;
+  }
+  .photoCaption p {
+    font-size: 0.74rem;
   }
 }

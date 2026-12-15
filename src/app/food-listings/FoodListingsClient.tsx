@@ -112,9 +112,6 @@ export default function FoodListingsPage() {
       <section className={styles.heroSection}>
         <div className="container">
           <div className={styles.heroInner}>
-            <span className={styles.heroBadge}>
-              Food for Hunger • Garhwa Ranka More &amp; Pan-India
-            </span>
             <h1>Find Verified Food Near You</h1>
             <p>
               Garhwa Ranka More aur poore India ke verified surplus food pickup centers

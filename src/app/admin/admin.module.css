@@ -26,17 +26,27 @@
   margin-bottom: 1rem;
 }
 
-.loginBadge {
-  display: inline-flex;
+.loginBrandRow {
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
-  background: var(--bg-soft);
-  color: var(--primary-deep);
-  border: 1px solid var(--border-warm);
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-full);
-  font-size: 0.78rem;
+  gap: 0.65rem;
+}
+
+.loginLogoWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: transparent;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.loginPortalLabel {
+  font-size: 0.82rem;
   font-weight: 700;
+  color: var(--primary-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .loginCard h1 {
@@ -191,15 +201,22 @@
 }
 
 .brandIcon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--bg-soft);
-  border: 1px solid var(--border-warm);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   flex-shrink: 0;
+}
+
+.brandLogoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .adminInfo h2 {

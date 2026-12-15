@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Image from 'next/image';
 import { Check, CheckCircle, Download, MessageCircle, Share2 } from 'lucide-react';
 import styles from './Receipt.module.css';
 import type { DonationRecord } from '@/types';
@@ -60,8 +61,14 @@ export default function Receipt({ donation }: ReceiptProps) {
       <div className={styles.receiptCard}>
         <div className={styles.header}>
           <div className={styles.logo}>
-            <span className={styles.logoIcon} aria-hidden="true">
-              🥘
+            <span className={styles.logoIcon}>
+              <Image
+                src="/images/org-logo.png"
+                alt="Social Worker Jankalyan Foundation Garhwa Logo"
+                width={48}
+                height={48}
+                className={styles.logoImg}
+              />
             </span>
             <div>
               <h3>Social Worker Jankalyan Foundation Garhwa</h3>

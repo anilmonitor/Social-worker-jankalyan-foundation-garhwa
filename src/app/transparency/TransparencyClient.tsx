@@ -12,7 +12,6 @@ import {
   IndianRupee,
   MapPin,
   Search,
-  ShieldCheck,
   TrendingUp,
   Users,
   X,
@@ -105,9 +104,6 @@ export default function TransparencyPage() {
       <Navbar />
       <section className={styles.header}>
         <div className="container">
-          <span className={styles.badge}>
-            <ShieldCheck size={14} /> Open Financial Ledger • Garhwa &amp; India
-          </span>
           <h1 className={styles.title}>Transparency Dashboard</h1>
           <p className={styles.subtitle}>
             Har ek rupaya kahan kharch hua aur kitne logon ko khana mila — Social Worker

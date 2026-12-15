@@ -26,9 +26,6 @@ export default function DonatePage() {
       <Navbar />
       <section className={styles.header}>
         <div className="container">
-          <span className={styles.badge}>
-            Social Worker Jankalyan Foundation Garhwa • Food for Hunger
-          </span>
           <h1>Support Our Hunger-Free Mission</h1>
           <p>
             Sirf ₹20 me 1 zarooratmand ko garam aur taaza bhojan. Instant digital receipt

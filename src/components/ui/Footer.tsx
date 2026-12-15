@@ -1,6 +1,7 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import styles from './Footer.module.css';
-import { Globe, Heart, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { Globe, Mail, MapPin } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -10,26 +11,25 @@ export default function Footer() {
           <div className={styles.brandCol}>
             <div className={styles.brand}>
               <div className={styles.logoIcon}>
-                <Heart size={20} fill="var(--primary)" color="var(--primary)" />
+                <Image
+                  src="/images/org-logo.png"
+                  alt="Social Worker Jankalyan Foundation Garhwa Logo"
+                  width={64}
+                  height={64}
+                  priority
+                  className={styles.logoImg}
+                />
               </div>
-              <div>
+              <div className={styles.brandText}>
                 <h3>Social Worker Jankalyan Foundation Garhwa</h3>
-                <span>Ranka More • Food for Hunger</span>
+                <span className={styles.brandSub}>Ranka More • Food for Hunger</span>
               </div>
             </div>
             <p className={styles.mission}>
               &ldquo;Bhookh Mitao, Muskaan Baanto — Ek garam thali kisi ki zindagi badal
-              sakti hai.&rdquo; Serving Ranka More, Garhwa (Jharkhand) and communities
-              across India with 100% transparent donations and zero-waste food rescue.
+              sakti hai.&rdquo; Serving Ranka More, Garhwa (Jharkhand) and nearby
+              communities with freshly cooked meals and zero-waste food relief.
             </p>
-            <div className={styles.trustBadges}>
-              <span>
-                <ShieldCheck size={14} /> 100% Audit Proof
-              </span>
-              <span>
-                <Heart size={14} /> 0% Admin Cut
-              </span>
-            </div>
           </div>
 
           <div className={styles.linkCol}>
@@ -93,10 +93,9 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           <p>
-            © {new Date().getFullYear()} Social Worker Jankalyan Foundation Garhwa
-            (socialworkergarhwa).
+            © {new Date().getFullYear()} Social Worker Jankalyan Foundation Garhwa.
           </p>
-          <p>Food for Hunger • हर दान की पूरी पारदर्शिता • Garhwa Ranka More</p>
+          <p>Ranka More, Garhwa, Jharkhand</p>
         </div>
       </div>
     </footer>
